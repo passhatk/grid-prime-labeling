@@ -1,0 +1,20 @@
+# LaTeX build artifacts
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Lean / Lake build artifacts
+.lake/
+anc/lean/.lake/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store

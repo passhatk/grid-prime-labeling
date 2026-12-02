@@ -1,0 +1,26 @@
+# Standalone Lake project for the formal proof of
+#   "Every planar grid graph admits a prime labeling".
+#
+# Mathlib is pinned by commit; lake-manifest.json pins its dependencies as well.
+# See ../README.txt for the commands and the expected output.
+
+name = "grid_prime_labeling"
+defaultTargets = ["OMAStatements", "GridPrimeLabeling", "Check"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# The formal statement (one definition and one theorem with a placeholder proof).
+[[lean_lib]]
+name = "OMAStatements"
+globs = ["OMAStatements.+"]
+
+# The formal proof: a single file that defines OMA.solution.
+[[lean_lib]]
+name = "GridPrimeLabeling"
+
+# Statement guard and axiom audit.
+[[lean_lib]]
+name = "Check"

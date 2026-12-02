@@ -1,0 +1,127 @@
+\section{Certificates for Section~\ref{sec:intermediate}}\label{app:intermediate}
+
+This appendix documents the certificates of Proposition~\ref{prop:t3-certificates} and the way in which they are evaluated. The file \file{data/intermediate_certificates.json} contains the complete data. All tables of this appendix, and Table~\ref{tab:intervals}, are generated from that file by the script \file{tools/tables_intermediate.py}, which calls the checker \file{checkers/check_intermediate.py} for every number it prints.
+
+\subsection{The data}\label{app:int-data}
+
+All numbers in the file are non-negative integers. For each interval the file contains a record with the fields \code{index}, the number of the interval, \code{N_lo}, \code{N_hi}, \code{w_num} $=10^4\omega$, \code{sq_lo} $=\slo$, \code{sq8_lo} $=\tfl{\sqrt{8\Nlo}}$, \code{rq} $=b_{\cQ}$ and \code{r_tail} $=b_\infty+1$; five exponents \code{q_ub}, \code{q_lo}, \code{p_lb}, \code{q_N_ub}, \code{q_N_lo1}, which are the integers $e_1,\dots,e_5$ of Section~\ref{app:int-logs}; the list \code{cov_taus} of the cover thresholds $t$, in units of $10^{-9}$; and a list \code{pairs} of nine records, one for each compatible pair $(A,D)$, in the order of the columns of Table~\ref{tab:eps}. The record of a pair consists of \code{eps} $=10^9\varepsilon(A,D)$ and of the list \code{knots} of its steps. A step is given as a pair of a kind, \code{S} for the first kind and \code{A} for the second kind, and a bound: \code{["x",j]} stands for $\mathrm X_k$ and \code{["y",j,s]} for $\mathrm Y_{k,r}$ with $r=10^{-9}s$ and $s\ge1$, where $k$ is the entry with index $j\in\{0,\dots,5\}$ of the list $(2,3,4,5,6,8)$; and \code{["c",j]} stands for $\mathrm C_t$, where $t$ is the entry with index $j$ of \code{cov_taus}.
+
+Table~\ref{tab:eps} lists the numbers $\varepsilon(A,D)$ and Table~\ref{tab:steps} the lengths of the chains. Of the $1{,}831$ steps, $905$ are of the first kind and $926$ of the second kind; $878$ use the bound~(X), $792$ the bound~(Y) and $161$ the bound~(C).
+
+\begin{table}[H]
+\centering
+\caption{The numbers $10^9\,\varepsilon(A,D)$ for the fifteen intervals. The column $A_3A_5,D_3D_5$ belongs to the pair $A=(A_3,A_5)$, $D=(D_3,D_5)$.}
+\label{tab:eps}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+ & $00,00$ & $00,10$ & $00,01$ & $00,11$ & $10,00$ & $10,01$ & $01,00$ & $01,10$ & $11,00$ \\
+\midrule
+\tableinput{generated/gen-int-eps}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{The number of steps in the chain of each pair $(A,D)$.}
+\label{tab:steps}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+ & $00,00$ & $00,10$ & $00,01$ & $00,11$ & $10,00$ & $10,01$ & $01,00$ & $01,10$ & $11,00$ \\
+\midrule
+\tableinput{generated/gen-int-steps}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Prime-count certificates. Lower bounds are rounded down and upper bounds are rounded up to six decimal places; the comparisons themselves are made in units of $10^{-9}$.}
+\label{tab:primes}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrrrrrcccccc@{}}
+\toprule
+ & $e_1$ & $e_2$ & $e_3$ & $e_4$ & $e_5$ & $\vartheta_1\ge$ & $\vartheta_2\ge$ & $\beta\le$ & \eqref{eq:t3-R1} & \eqref{eq:t3-R2} & \eqref{eq:t3-R3} \\
+\midrule
+\tableinput{generated/gen-int-primes}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Logarithms}\label{app:int-logs}
+
+The numbers $\vartheta_1$, $\vartheta_2$ and $\beta$ of Section~\ref{sec:t3-reserves} are bounded as follows. We use
+\[
+0.6931471803<\log2<0.6931471808 .
+\]
+These bounds follow from the series $\log2=\sum_{k\ge1}1/(k2^k)$: its partial sum $S_{30}$ is a rational number with $0.6931471805<S_{30}<0.6931471806$, and $S_{30}<\log2<S_{30}+1/(31\cdot2^{30})<S_{30}+10^{-10}$.
+For each interval, the certificate contains five positive integers $e_1,\dots,e_5$ with
+\[
+\tfl{\Nhi/2}^8\le2^{e_1},\quad (h_{\mathrm{lo}}+1)^8\le2^{e_2},\quad 2^{e_3}\le\tfl{\Nlo/32}^8,\quad \Nhi^8\le2^{e_4},\quad (\Nlo+1)^8\le2^{e_5} .
+\]
+These are inequalities between integers, and they are checked exactly. They give $\log\tfl{\Nhi/2}\le\frac{e_1}8\log2$, $\log(h_{\mathrm{lo}}+1)\le\frac{e_2}8\log2$, $\log\tfl{\Nlo/32}\ge\frac{e_3}8\log2$, $\log\Nhi\le\frac{e_4}8\log2$ and $\log(\Nlo+1)\le\frac{e_5}8\log2$, and hence lower bounds for $\vartheta_1$ and $\vartheta_2$ and an upper bound for $\beta$. Table~\ref{tab:primes} lists the exponents, these bounds, and the resulting upper bounds for the left-hand sides of~\eqref{eq:t3-R1}, \eqref{eq:t3-R2} and~\eqref{eq:t3-R3}, which have to be compared with the bounds for $\vartheta_1$, $\vartheta_2$ and $\vartheta_1$, respectively.
+
+\subsection{Rounding}\label{app:int-rounding}
+
+All other quantities of Section~\ref{sec:intermediate} are rational, and they are evaluated in the order in which they were defined. Each quantity $z$ is represented by an integer $\hat z$ such that $z\le10^{-9}\hat z$ if $z$ serves as an upper bound, and $z\ge10^{-9}\hat z$ if it serves as a lower bound; for the moment bounds $\xi_k$ the unit is $10^{-12}$. The numbers $\omega$, $\varepsilon(A,D)$, $r$ and $t$ are multiples of $10^{-9}$ and are represented exactly.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Upper bounds:} $\chi$, $\chi_U$, $\rho$, $\rho_U$, $\varphi$, $\eta$, $\lambda$, $\psi_X$, $\psi_Y$, $\psi_{Y,i}$, $\xi_k$, $\xi_{k,i}$, the costs $\delta(t)$, and the left-hand side of~\eqref{eq:t3-budget}. They are computed from upper bounds, and every division is rounded up; for example $\hat\rho(M)=\tcl{10^{18}/(10^9-\hat\chi(M))}$.
+\item \emph{Lower bounds:} $\kappa$, the numbers $a'$ and $\zeta=(a'-\psi_X)/\rho(A)$ in the bound~(X), the values $H_j(a_{j-1})$ and the levels $a_j$. They are computed from lower bounds of the terms that are added and upper bounds of the terms that are subtracted or divided by, and every division is rounded down; for example $\hat\zeta=\tfl{10^9(\hat a'-\hat\psi_X)/\hat\rho(A)}$. A lower bound that would be negative is replaced by $0$.
+\item \emph{Hypotheses.} The hypotheses of the bounds (X), (Y) and (C) are tested with the represented numbers: $\hat a'>\hat\psi_X$; $\hat\xi_k\cdot10^{9k}\le1000\,\hat a'\,s^k$, where $r=10^{-9}s$; and $\tcl{\hat\rho(A)\hat\delta(t)/10^9}<\hat a'$. Each test implies the corresponding hypothesis for the true values. If a test fails, the value of the step is taken to be $0$.
+\end{itemize}
+With these conventions the numbers $10^{-9}\hat a_j$ satisfy the hypotheses of Proposition~\ref{prop:t3-chain}, and the certificate is accepted if $\hat a_J=10^9$ for all nine pairs and if the represented left-hand side of~\eqref{eq:t3-budget} is at most $10^9\omega$. The script \file{checkers/check_intermediate.py}, fewer than $300$ lines of Python without dependencies, is the precise specification of this evaluation. It rejects a file that does not have the format described in Section~\ref{app:int-data}, and it also recomputes Table~\ref{tab:moments}.
+
+\subsection{Cover thresholds}\label{app:int-cover}
+
+Table~\ref{tab:cover} lists the thresholds $t$ of the bound~(C) and the costs $\delta(t)$ of the sets $\cD_t$ of Section~\ref{sec:t3-cover}.
+
+\begin{table}[H]
+\centering
+\caption{Cover thresholds $t$ and upper bounds for the costs $\delta(t)$, in the form $t$:\,$\delta(t)$, for the first five intervals.}
+\label{tab:cover}
+\footnotesize
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.9\textwidth}@{}}
+\toprule
+\tableinput{generated/gen-int-cover}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An example}\label{app:int-example}
+
+Table~\ref{tab:example} shows the chain for the twelfth interval, $[2^{32},2^{44}]$, and the pair $A=(0,1)$, $D=(1,0)$. Here $\omega=0.0232$, $\slo=2^{16}$, $b_{\cQ}=9$, $b_\infty=4$, and we write $\varepsilon$ for $\varepsilon(A,D)=0.009383632$. The constants of Section~\ref{sec:t3-hits} are, in the represented form,
+\begin{gather*}
+\rho(A)\le1.000000008,\qquad \rho_U(D)\le1.000057237,\qquad \varphi(\rho(A))\le0.142857151,\\
+\psi_X\le0.015857652,\qquad \psi_{Y,1}\le0.015858560,\qquad \psi_{Y,2}\le0.015915788,\\
+\kappa_1\ge0.857077443,\qquad \kappa_2=1 .
+\end{gather*}
+
+\begin{table}[H]
+\centering
+\caption{The chain of levels for the interval $[2^{32},2^{44}]$ and the pair $A=(0,1)$, $D=(1,0)$.}
+\label{tab:example}
+\footnotesize
+\begin{tabular}{@{}rclcc@{}}
+\toprule
+$j$ & kind & bound & $a_{j-1}$ & $a_j$ \\
+\midrule
+\tableinput{generated/gen-int-example}
+\bottomrule
+\end{tabular}
+\end{table}
+
+We comment on three of the steps.
+
+\smallskip\noindent\emph{Step $1$} is of the first kind and uses $\mathrm Y_{8,r}$ with $r=0.210255130$ at the level $a_0=\varepsilon$. Its hypothesis holds because $\xi_8(\cO_N(A);\rho(A))\le35{,}838\cdot10^{-12}$ and $a_0r^8>35{,}838\cdot10^{-12}$. Since $4\rho_U(D)\,r\le0.841068658$, the value of the step is at least $0.857077443-0.015858560-0.841068658=0.000150225$, and $a_1=0.000150225+\varepsilon=0.009533857$. Thus the inequality~\eqref{eq:t3-goal} is now known for all $T$ with $|T|\le a_1|\cO'(A)|$. The parameter $r$ has been chosen as small as the hypothesis permits.
+
+\smallskip\noindent\emph{Step $6$} is of the second kind and uses $\mathrm Y_{3,r}$ with $r=0.114842715$ at the level $a_5=0.333076875$. Here $a'=a_5-\varphi(\rho(A))\ge0.190219724$, and the hypothesis holds because $\xi_3(\cO_N(A);\rho(A))\le288{,}115{,}017\cdot10^{-12}<a'r^3$. Since $4\rho_U(D)\,r\le0.459397154$, the value is at least $1-0.015915788-0.459397154=0.524687058$, and $a_6=0.534070690$.
+
+\smallskip\noindent\emph{Step $7$} is of the first kind and uses $\mathrm X_4$ at the level $a_6$. Here $\zeta=(a_6-\psi_X)/\rho(A)\ge0.518213033$ and $\xi_{4,1}\le37{,}311{,}393\cdot10^{-12}$, so that $4^4\xi_{4,1}\zeta^{-4}\le0.132448824$. The value is at least $0.857077443-0.132448824=0.724628619$, and $a_7=0.734012251$.
+
+\smallskip
+In the last step the value is at least $0.991040303$, so that $H_{11}(a_{10})+\varepsilon>1$ and $a_{11}=1$. The pattern of this example is typical for the intervals $6$ to $15$: while the level is small, steps of the first and then of the second kind with the bound~(Y) and decreasing exponents $k$; then steps of the first and finally of the second kind with the bound~(X) and increasing exponents. In the first five intervals the chains begin with steps that use the bound~(C) in place of~(Y).

@@ -1,0 +1,181 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+% The paper contains many displays and tables; the pages are not stretched to
+% a common height.
+\raggedbottom
+\usepackage{enumitem}
+% No page break between the sentence that introduces a list and its first item.
+\setlist{beginpenalty=10000}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\usetikzlibrary{arrows.meta}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Every planar grid graph admits a prime labeling},
+  pdfauthor={Karim Serraj}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Lets TeX loosen a paragraph a little instead of letting a formula or a file
+% name stick out into the margin.
+\setlength{\emergencystretch}{1.5em}
+
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\mask}{\operatorname{mask}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\concat}{\mathbin{+\!\!+}}
+% The product symbol is set with a rigid space on either side, so that the
+% grid looks the same in every line and is never broken across two lines.
+\newcommand{\grid}[2]{P_{#1}\nonscript\mskip4mu\square\nonscript\mskip4mu P_{#2}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\WQ}{w_{\cQ}}
+\newcommand{\Sc}{S}
+\newcommand{\cl}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\tcl}[1]{\lceil #1 \rceil}
+\newcommand{\tfl}[1]{\lfloor #1 \rfloor}
+% Names of Lean declarations; a line may be broken after an underscore.
+\DeclareRobustCommand{\lean}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\penalty300\relax}#1}}
+% Names of files: a line may be broken after a slash only.  Names of fields of
+% the data files are not broken.
+\newcommand{\file}[1]{{\def\UrlBreaks{\do\/}\def\UrlBigBreaks{}\path{#1}}}
+\newcommand{\code}[1]{\mbox{\path{#1}}}
+\newcommand{\Nlo}{N_{\mathrm{lo}}}
+\newcommand{\Nhi}{N_{\mathrm{hi}}}
+\newcommand{\slo}{s_{\mathrm{lo}}}
+
+% Unicode characters that occur in the Lean code displayed in Section 7.  Each
+% is set in a box of the width of a typewriter character, so that the code
+% keeps its alignment.
+\newcommand{\ttsym}[1]{\makebox[0.525em][c]{\ensuremath{#1}}}
+\DeclareUnicodeCharacter{2115}{\ttsym{\mathbb{N}}}
+\DeclareUnicodeCharacter{00D7}{\ttsym{\times}}
+\DeclareUnicodeCharacter{2227}{\ttsym{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ttsym{\vee}}
+\DeclareUnicodeCharacter{2243}{\ttsym{\simeq}}
+\DeclareUnicodeCharacter{2200}{\ttsym{\forall}}
+\DeclareUnicodeCharacter{2203}{\ttsym{\exists}}
+\DeclareUnicodeCharacter{2192}{\makebox[0.525em][l]{\ensuremath{\rightarrow}}}
+
+% Facts about the formal artifact (sizes, hashes, timings) live in one file so
+% that they can be regenerated without touching the text.
+\input{artifact-facts}
+
+% The rows of the generated tables are read with the primitive \input, which
+% is expandable and may therefore be followed by \bottomrule.
+\makeatletter
+% No line break between a congruence and its modulus.
+\renewcommand{\pod}[1]{\if@display\mkern18mu\else\mkern8mu\fi(#1)}
+\newcommand{\tableinput}[1]{\@@input #1.tex }
+% amsart reads from a scratch register whether a caption belongs to a table
+% (space below the caption) or to a figure (space above it).  For a float with
+% the placement H that register is not set, so we set it from the type of the
+% float.
+\let\GPL@makecaption\@makecaption
+\long\def\@makecaption#1#2{%
+  \def\reserved@a{table}%
+  \ifx\@captype\reserved@a \@tempcnta=64 \else \@tempcnta=32 \fi
+  \GPL@makecaption{#1}{#2}}
+% Captions of long tables in the style of the other captions.
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \normalsize
+    \sbox\@tempboxa{#1{{\scshape #2.}\enspace}#3}%
+    \ifdim\wd\@tempboxa>\hsize
+      #1{{\scshape #2.}\enspace}#3%
+    \else
+      \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+    \fi
+    \endgraf\vskip\baselineskip}%
+  \hss}}}
+\makeatother
+
+\title[Every planar grid graph admits a prime labeling]{Every planar grid graph admits a prime labeling}
+
+\author{Karim Serraj}
+
+\subjclass[2020]{Primary 05C78; Secondary 05C70, 11A05, 11N05, 68V20}
+\keywords{Prime labeling, coprime labeling, grid graph, ladder, Hall's theorem, sieve methods, computer-assisted proof, formal verification, Lean}
+
+\begin{document}
+
+\begin{abstract}
+A prime labeling of a graph with $N$ vertices is a bijection from its vertex set onto $\{1,\dots,N\}$ under which adjacent vertices receive coprime labels. In 2006 Sundaram, Ponraj and Somasundaram conjectured that every grid graph $\grid{m}{n}$ has a prime labeling. We prove this conjecture for all $m$ and $n$. Ladders ($m=2$) are labeled by an explicit construction. For $3\le m\le n$ we distinguish three ranges of $N=mn$. For $N<25{,}000$ we give explicit labelings, almost all of them arranged so that horizontally adjacent labels sum to a prime. In the other two ranges we place the even labels on one color class of the grid and obtain the odd labels from Hall's theorem. For $25{,}000\le N\le 2^{84}$ the even labels are placed deterministically and Hall's condition is reduced to finitely many numerical inequalities, which are verified by exact integer arithmetic. For $N\ge 10^{25}$ the even labels are placed at random inside residue classes modulo $210$, and Hall's condition is established by a truncated sieve, a moment bound and a second-moment estimate. The complete proof has been formalized in Lean~4 with Mathlib; the formal statement, the formal proof and independent checkers for all finite computations accompany the paper.
+\end{abstract}
+
+\maketitle
+
+% The table of contents lists the sections and the appendices only.
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/framework}
+\input{sections/ladders}
+\input{sections/small}
+\input{sections/intermediate}
+\input{sections/asymptotic}
+\input{sections/formal}
+\input{sections/concluding}
+
+\section*{Acknowledgments}
+\input{sections/acknowledgements}
+
+\appendix
+\input{sections/app-ladders}
+\input{sections/app-small}
+\input{sections/app-intermediate}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

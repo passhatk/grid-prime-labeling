@@ -1,0 +1,180 @@
+\section{Small grids}\label{sec:small}
+
+In this section $3\le m\le n$ and $N=mn<25{,}000$. Then $m\le158$, and there are $91{,}088$ such pairs $(m,n)$. For all but two of them we find a prime labeling of $\grid mn$, or of the isomorphic grid $\grid nm$, that has a special form: the labels of each column are consecutive, and the two labels on every horizontal edge add up to a prime. Such labelings correspond to Hamiltonian paths in an auxiliary graph, and almost all of the required paths come from three simple arithmetic constructions.
+
+\subsection{Columns in snake order}\label{sec:snake}
+
+\begin{definition}\label{def:gamma}
+For $m\ge1$ let $\Gamma_m$ be the graph with vertex set $\N$ in which two distinct vertices $u,v$ are adjacent if and only if $(u+v+1)m+1$ is prime. For a finite set $X\subseteq\N$, a \emph{Hamiltonian path} (\emph{cycle}) \emph{of $\Gamma_m$ on $X$} is a Hamiltonian path (cycle) of the subgraph of $\Gamma_m$ induced by $X$.
+\end{definition}
+
+\begin{theorem}[Snake labeling]\label{thm:snake}
+Let $m,n\ge1$ and let $(v_0,\dots,v_{n-1})$ be a Hamiltonian path of $\Gamma_m$ on $\{0,\dots,n-1\}$. Put $z(i,j)=i$ if $j$ is even and $z(i,j)=m-1-i$ if $j$ is odd. Then
+\[
+f(i,j)=v_jm+z(i,j)+1\qquad(0\le i<m,\ 0\le j<n)
+\]
+is a prime labeling of $\grid mn$.
+\end{theorem}
+
+\begin{proof}
+For fixed $j$ the map $i\mapsto z(i,j)$ is a permutation of $\{0,\dots,m-1\}$, and $(v_j)$ is a permutation of $\{0,\dots,n-1\}$; so $f-1$ takes every value in $\{0,\dots,mn-1\}$ exactly once. On a vertical edge, $z(i+1,j)=z(i,j)\pm1$, so the two labels are consecutive integers. On a horizontal edge between $(i,j)$ and $(i,j+1)$ we have $z(i,j)+z(i,j+1)=m-1$, hence
+\[
+f(i,j)+f(i,j+1)=(v_j+v_{j+1}+1)m+1=:p_j ,
+\]
+which is prime. Both labels are positive and smaller than $p_j$, so $\gcd(f(i,j),f(i,j+1))=\gcd(f(i,j),p_j)=1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.3cm, y=0.72cm, every node/.style={font=\small}]
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2,3} {
+      \fill[blue!6!white, draw=gray!60] (\x-0.44,\y-0.44) rectangle (\x+0.44,\y+0.44);
+    }
+  }
+  \node at (0,3) {$5$}; \node at (0,2) {$6$}; \node at (0,1) {$7$}; \node at (0,0) {$8$};
+  \node at (1,3) {$12$}; \node at (1,2) {$11$}; \node at (1,1) {$10$}; \node at (1,0) {$9$};
+  \node at (2,3) {$1$}; \node at (2,2) {$2$}; \node at (2,1) {$3$}; \node at (2,0) {$4$};
+  \node at (3,3) {$16$}; \node at (3,2) {$15$}; \node at (3,1) {$14$}; \node at (3,0) {$13$};
+  \draw[-{Stealth[length=3.5pt]}, blue!70!black, semithick] (0.33,3.22) -- (0.33,-0.22);
+  \draw[-{Stealth[length=3.5pt]}, blue!70!black, semithick] (1.33,-0.22) -- (1.33,3.22);
+  \draw[-{Stealth[length=3.5pt]}, blue!70!black, semithick] (2.33,3.22) -- (2.33,-0.22);
+  \draw[-{Stealth[length=3.5pt]}, blue!70!black, semithick] (3.33,-0.22) -- (3.33,3.22);
+  \node[below=4pt, font=\scriptsize] at (0,-0.44) {$v_0=1$};
+  \node[below=4pt, font=\scriptsize] at (1,-0.44) {$v_1=2$};
+  \node[below=4pt, font=\scriptsize] at (2,-0.44) {$v_2=0$};
+  \node[below=4pt, font=\scriptsize] at (3,-0.44) {$v_3=3$};
+  \node[above=2pt, red!65!black, font=\scriptsize] at (0.5,3.44) {$17$};
+  \node[above=2pt, red!65!black, font=\scriptsize] at (1.5,3.44) {$13$};
+  \node[above=2pt, red!65!black, font=\scriptsize] at (2.5,3.44) {$17$};
+\end{tikzpicture}
+\caption{The labeling of $\grid44$ given by Theorem~\ref{thm:snake} for the Hamiltonian path $(1,2,0,3)$ of $\Gamma_4$. The labels of column $j$ are $4v_j+1,\dots,4v_j+4$, running downward in even columns and upward in odd columns; the two labels on every horizontal edge between columns $j$ and $j+1$ add up to the prime shown above.}
+\label{fig:snake-4x4}
+\end{figure}
+
+Since $\grid mn\cong\grid nm$, a Hamiltonian path of $\Gamma_n$ on $\{0,\dots,m-1\}$ serves equally well; we then say that the path is used for the \emph{transposed} grid.
+
+\subsection{Three families of paths}\label{sec:shifts}
+
+The paths that we use arise in three ways: from a Hamiltonian cycle on an interval of even length, by removing an edge (Corollary~\ref{cor:even-cycle}(a)) or a vertex (Corollary~\ref{cor:even-cycle}(b)), and from a direct construction on an interval of odd length (Lemma~\ref{lem:odd-path}).
+
+For integers $m\ge1$, $s\ge0$, $k\ge2$ and $a,b$ we say that $\mathsf E(m;s,k;a,b)$ holds if $0\le a<b<k$, $\gcd(b-a,k)=1$, and for each $c\in\{a,b\}$:
+\begin{itemize}[leftmargin=2em]
+\item if $c=0$, then $(2s+2k)m+1$ is prime;
+\item if $c>0$, then $(2s+2c)m+1$ and $(2s+2k+2c)m+1$ are prime.
+\end{itemize}
+For $k=1$ we let $\mathsf E(m;s,1;a,b)$ mean that $(2s+2)m+1$ is prime, whatever $a$ and $b$ are.
+
+\begin{lemma}[Even cycles]\label{lem:even-cycle}
+Suppose that $\mathsf E(m;s,k;a,b)$ holds with $k\ge2$. Then $\Gamma_m$ has a Hamiltonian cycle on $I=\{s,s+1,\dots,s+2k-1\}$ in which the two neighbors of $s+2k-1$ are $s+2a$ and $s+2b$.
+\end{lemma}
+
+\begin{proof}
+For $c\in\{a,b\}$ define $\psi_c\colon\Z/2k\Z\to\Z/2k\Z$ by $\psi_c(y)=2c-1-y$. This is an involution without fixed points, since $2y=2c-1$ has no solution modulo $2k$. Identify $\Z/2k\Z$ with $\{0,\dots,2k-1\}$. For every $y$ the integer $y+\psi_c(y)+1$ is congruent to $2c$ modulo $2k$ and lies between $2$ and $4k-2$, so it equals $2k$ if $c=0$ and belongs to $\{2c,2c+2k\}$ if $c>0$. Consequently the number
+\[
+\bigl((s+y)+(s+\psi_c(y))+1\bigr)m+1
+\]
+is $(2s+2k)m+1$ if $c=0$, and one of $(2s+2c)m+1$, $(2s+2k+2c)m+1$ if $c>0$. In both cases it is prime by hypothesis, that is, $s+y$ and $s+\psi_c(y)$ are adjacent in $\Gamma_m$.
+
+Let $y_0=0$ and $y_{j+1}=\psi_a(y_j)$ for even $j$, $y_{j+1}=\psi_b(y_j)$ for odd $j$. By induction,
+\[
+y_{2t}=2t(b-a),\qquad y_{2t+1}=2a-1-2t(b-a)\qquad\text{in }\Z/2k\Z .
+\]
+As $\gcd(b-a,k)=1$, the elements $y_0,y_2,\dots,y_{2k-2}$ are the $k$ even residues and $y_1,y_3,\dots,y_{2k-1}$ are the $k$ odd residues, and $y_{2k}=y_0$. Hence $(s+y_0,s+y_1,\dots,s+y_{2k-1})$ is a Hamiltonian cycle of $\Gamma_m$ on $I$. The neighbors of $y=2k-1$ in the cycle are $\psi_a(2k-1)=2a$ and $\psi_b(2k-1)=2b$.
+\end{proof}
+
+\begin{corollary}\label{cor:even-cycle}
+Suppose that $\mathsf E(m;s,k;a,b)$ holds, and let $I=\{s,\dots,s+2k-1\}$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+\item For every $x\in I$ there is a Hamiltonian path of $\Gamma_m$ on $I$ that ends at $x$, and one that starts at $x$.
+\item If $k\ge2$, there is a Hamiltonian path of $\Gamma_m$ on $I\setminus\{s+2k-1\}$ whose ends are $s+2a$ and $s+2b$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $k\ge2$, remove from the cycle of Lemma~\ref{lem:even-cycle} an edge at $x$ for~(a), and the vertex $s+2k-1$ for~(b). For $k=1$ the two elements of $I$ are adjacent, because $(s+(s+1)+1)m+1=(2s+2)m+1$ is prime.
+\end{proof}
+
+For odd $n\ge3$ and $0\le c<n$ put
+\[
+V_n(c)=\begin{cases}(c-1)/2&\text{if $c$ is odd},\\ (n+c-1)/2&\text{if $c$ is even},\end{cases}
+\]
+so that $0\le V_n(c)<n$ and $2V_n(c)\equiv c-1\pmod n$. We say that $\mathsf O(m;n;a,b)$ holds if $n\ge3$ is odd, $0\le a<b<n$, $\gcd(b-a,n)=1$, and for each $c\in\{a,b\}$:
+\begin{itemize}[leftmargin=2em]
+\item if $c=0$, then $nm+1$ is prime;
+\item if $c>0$, then $cm+1$ and $(n+c)m+1$ are prime.
+\end{itemize}
+For odd $m\ge3$ these conditions cannot hold: if $c=0$, then $nm+1$ is even; and if $c>0$, then one of $c$ and $n+c$ is odd, so that one of $cm+1$ and $(n+c)m+1$ is an even number greater than~$2$. Thus $\mathsf O$ is of use only for even $m$.
+
+\begin{lemma}[Odd paths]\label{lem:odd-path}
+If $\mathsf O(m;n;a,b)$ holds, then $\Gamma_m$ has a Hamiltonian path from $V_n(a)$ to $V_n(b)$ on $\{0,\dots,n-1\}$.
+\end{lemma}
+
+\begin{proof}
+For $0\le j<n$ let $v_j\in\{0,\dots,n-1\}$ be defined by
+\[
+v_{2t}\equiv V_n(a)-t(b-a),\qquad v_{2t+1}\equiv V_n(a)+(t+1)(b-a)\pmod n .
+\]
+The multiples of $b-a$ that occur are those by $0,1,-1,2,-2,\dots,\frac{n-1}2,-\frac{n-1}2$, a complete system of residues modulo $n$; as $\gcd(b-a,n)=1$, the sequence $(v_0,\dots,v_{n-1})$ is a permutation of $\{0,\dots,n-1\}$. Using $2V_n(a)\equiv a-1$ we get
+\[
+v_{2t}+v_{2t+1}+1\equiv b,\qquad v_{2t+1}+v_{2t+2}+1\equiv a\pmod n .
+\]
+Since $2\le v_j+v_{j+1}+1\le2n-2$, the sum $v_j+v_{j+1}+1$ equals $n$ if the residue $c\in\{a,b\}$ is $0$ and belongs to $\{c,n+c\}$ otherwise; so consecutive elements are adjacent in $\Gamma_m$. Finally $v_0=V_n(a)$, and $2v_{n-1}\equiv(a-1)-(n-1)(b-a)\equiv b-1\equiv2V_n(b)$, whence $v_{n-1}=V_n(b)$ because $n$ is odd.
+\end{proof}
+
+\subsection{Six rules}
+
+\begin{proposition}\label{prop:rules}
+Let $m\ge1$ and $n\ge3$. If one of the following conditions holds for some integers $a,b,a',b',u,v,w$, then $\Gamma_m$ has a Hamiltonian path on $\{0,\dots,n-1\}$.
+\begin{enumerate}[label=\textup{Rule \arabic*.}, leftmargin=4.2em]
+\item $\mathsf E(m;0,k;a,b)$ holds for $k=\tfl{(n+1)/2}$.
+\item $n$ is odd and $\mathsf O(m;n;a,b)$ holds.
+\item $n$ is even, $\mathsf O(m;n-1;a,b)$ holds, and $(e+n)m+1$ is prime for $e=V_{n-1}(a)$ or for $e=V_{n-1}(b)$.
+\item $n$ is odd, $\mathsf E(m;0,(n-1)/2;a,b)$ holds, $0\le u\le n-2$, and $(u+n)m+1$ is prime.
+\item $n$ is even, $1\le w<n/2$, both $\mathsf E(m;0,w;a,b)$ and $\mathsf E(m;2w,n/2-w;a',b')$ hold, $0\le u<2w\le v<n$, and $(u+v+1)m+1$ is prime.
+\item $n$ is odd, $w\ge1$, $w'=(n+1)/2-w\ge2$, both $\mathsf E(m;0,w;a,b)$ and $\mathsf E(m;2w,w';a',b')$ hold, $0\le u<2w$, $v\in\{2w+2a',2w+2b'\}$, and $(u+v+1)m+1$ is prime.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Rule~1: here $k\ge2$. If $n=2k$, remove an edge from the Hamiltonian cycle of Lemma~\ref{lem:even-cycle} with $s=0$; if $n=2k-1$, use Corollary~\ref{cor:even-cycle}(b). Rule~2 is Lemma~\ref{lem:odd-path}. Rule~3: Lemma~\ref{lem:odd-path} gives a Hamiltonian path on $\{0,\dots,n-2\}$ with ends $V_{n-1}(a)$ and $V_{n-1}(b)$, and the vertex $n-1$ is adjacent to the end $e$ because $(e+(n-1)+1)m+1$ is prime. Rule~4: Corollary~\ref{cor:even-cycle}(a) gives a Hamiltonian path on $\{0,\dots,n-2\}$ that ends at $u$, and $u$ is adjacent to $n-1$. Rule~5: join a Hamiltonian path on $\{0,\dots,2w-1\}$ that ends at $u$ to a Hamiltonian path on $\{2w,\dots,n-1\}$ that starts at $v$, both from Corollary~\ref{cor:even-cycle}(a). Rule~6: join a Hamiltonian path on $\{0,\dots,2w-1\}$ that ends at $u$ to the Hamiltonian path on $\{2w,\dots,2w+2w'-2\}=\{2w,\dots,n-1\}$ of Corollary~\ref{cor:even-cycle}(b), one of whose ends is $v$.
+\end{proof}
+
+\subsection{The theorem}
+
+\begin{theorem}[Small grids]\label{thm:small}
+For all integers $3\le m\le n$ with $mn<25{,}000$ the grid $\grid mn$ has a prime labeling.
+\end{theorem}
+
+\begin{proof}
+The proof is a finite verification, which we organize as follows.
+\begin{itemize}[leftmargin=2em]
+\item For $91{,}049$ of the $91{,}088$ pairs, one of the rules of Proposition~\ref{prop:rules} applies to $(m,n)$ or to $(n,m)$; Table~\ref{tab:small-counts} shows how many pairs are assigned to each rule. By Theorem~\ref{thm:snake} this gives a prime labeling of $\grid mn$ or of $\grid nm\cong\grid mn$.
+\item For $37$ pairs, Table~\ref{tab:paths} in Appendix~\ref{app:small} lists a Hamiltonian path of $\Gamma_m$ on $\{0,\dots,n-1\}$, or of $\Gamma_n$ on $\{0,\dots,m-1\}$, and Theorem~\ref{thm:snake} applies again.
+\item For the two pairs $(4,5)$ and $(11,11)$, Table~\ref{tab:grids} in Appendix~\ref{app:small} gives a prime labeling directly.
+\end{itemize}
+Every number whose primality is used here is at most $2mn+1\le49{,}999$.
+
+The assignment of the pairs to the three items, and of the pairs of the first item to the rules, is the one of the formal proof (Section~\ref{sec:lean}). It is recorded in the file \file{data/small_grid_certificates.json} of the ancillary material. This file lists $2{,}590$ pairs: the $39$ pairs of the last two items, and $2{,}551$ pairs of the first item, each with a rule, an orientation and the parameters of the rule. To each of the $88{,}498$ pairs that are not listed, Rule~1 applies in the orientation $(m,n)$, and suitable parameters $a<b<k$ are found by an immediate search.
+
+The script \file{checkers/check_small.py} constructs, for each of the $91{,}049$ pairs of the first item, the Hamiltonian path from the formulas in the proofs of Lemmas~\ref{lem:even-cycle} and~\ref{lem:odd-path}, and checks directly that it is a permutation with the required prime sums. It checks the $37$ paths of Table~\ref{tab:paths} in the same way and the two labelings of Table~\ref{tab:grids} edge by edge. This takes less than a minute. The same finite verification is part of the formal proof.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The number of pairs $(m,n)$ with $3\le m\le n$, $mn<25{,}000$ that are assigned to each method in the proof of Theorem~\ref{thm:small}. ``Transposed'' means that the method is applied to $\grid nm$.}
+\label{tab:small-counts}
+\renewcommand{\arraystretch}{1.1}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Applied to $(m,n)$ & Transposed & Pairs\\
+\midrule
+\tableinput{generated/gen-small-counts}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}\label{rem:exceptions}
+Many pairs can be handled in several ways, and the numbers in Table~\ref{tab:small-counts} only describe the assignment that we use. For example, Rule~1 applies in the orientation $(m,n)$ to $88{,}707$ pairs, and in at least one of the two orientations to $89{,}920$ pairs. For the $39$ pairs of the last two lines of the table, however, none of the six rules applies, in either orientation; \file{checkers/check_small.py} confirms this by an exhaustive search over the parameters of the rules. For $(4,5)$ and $(11,11)$ no labeling of the form of Theorem~\ref{thm:snake} exists at all: in $\Gamma_4$ the vertices $1$, $3$ and $4$ each have a single neighbor in $\{0,\dots,4\}$; the subgraph of $\Gamma_5$ induced by $\{0,1,2,3\}$ has only the edges $\{0,1\}$ and $\{2,3\}$; and in the subgraph of $\Gamma_{11}$ induced by $\{0,\dots,10\}$ the vertices $8$ and $9$ are adjacent only to each other.
+\end{remark}

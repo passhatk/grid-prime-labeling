@@ -1,0 +1,33 @@
+Origin and license of the formal statement
+==========================================
+
+The file
+
+    OMAStatements/S_grid_prime_labeling.lean
+
+of this directory is not the work of the author of the paper.  It is an
+unchanged copy of the file statements/grid-prime-labeling.lean of the
+repository
+
+    https://github.com/lefttosolve2/open-math-agents
+
+where it was published on 28 November 2026 (commit
+ea5dade1c0567edd718a921c616779398502452e).  The comment at the head of the
+file names its authors.  The repository is distributed under the Apache
+License, Version 2.0; the file LICENSE of this directory is a copy of that
+license.  The attribution notice of the repository reads, as far as it
+concerns this file:
+
+    Left to Solve (https://lefttosolve.com)
+    Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+    Source code of the site, the desk and the tools, and every Lean file in
+    proofs/, reductions/ and statements/: Apache License 2.0 (see LICENSE).
+    Each Lean proof remains credited to the GitHub account named in its
+    header.
+
+The first step of the proof in GridPrimeLabeling.lean, the reduction of the
+statement to ladders and to the grids with 3 <= m <= n, follows the file
+reductions/grid-prime-labeling.R1.lean of the same repository (commit
+e945f52387b4c9bf0251b0b4dc1eccc258afdd1c), which is credited there to the
+GitHub account shunendo181-boop and is distributed under the same license.

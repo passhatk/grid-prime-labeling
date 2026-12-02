@@ -1,0 +1,77 @@
+\providecommand{\noopsort}[1]{}
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BerlinerEtAl2016}
+Adam~H. Berliner, Nathaniel Dean, Jonelle Hook, Alison Marr, Aba Mbirika, and Cayla~D. McBee, \emph{Coprime and prime labelings of graphs}, J. Integer Seq. \textbf{19} (2016), no.~5, Article 16.5.8, 14 pp.
+
+\bibitem{BohmanPeng2022}
+Tom Bohman and Fei Peng, \emph{Coprime mappings and lonely runners}, Mathematika \textbf{68} (2022), no.~3, 784--804.
+
+\bibitem{Curran2022}
+{\noopsort{A}}Stephen~James Curran, \emph{Prime labelings on planar grid graphs}, Theory Appl. Graphs \textbf{9} (2022), no.~1, Article 6, 14 pp.
+
+\bibitem{CurranOllis2023}
+Stephen~J. Curran and M.~A. Ollis, \emph{A comment on {D}ean's construction of prime labelings on ladders}, 2023, Preprint, arXiv:2306.04088.
+
+\bibitem{CurranOllis2025}
+Stephen~J. Curran and Matt~A. Ollis, \emph{Prime labelings on a $3 \times n$ grid graph}, Theory Appl. Graphs \textbf{12} (2025), no.~1, Article 4, 15 pp.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci., vol. 12699, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{Dean2017}
+Nathaniel Dean, \emph{Proof of the prime ladder conjecture}, Integers \textbf{17} (2017), Paper No.~A40, 9 pp.
+
+\bibitem{GallianDS6}
+Joseph~A. Gallian, \emph{A dynamic survey of graph labeling}, Electron. J. Combin. (2026), Dynamic Survey DS6, twenty-ninth edition.
+
+\bibitem{GhorbaniKamali2016}
+Ebrahim Ghorbani and Sara Kamali, \emph{Prime labeling of ladders}, 2019, Preprint, arXiv:1610.08849v3.
+
+\bibitem{Hall1935}
+P.~Hall, \emph{On representatives of subsets}, J. London Math. Soc. \textbf{10} (1935), no.~1, 26--30.
+
+\bibitem{HaxellPikhurkoTaraz2011}
+Penny Haxell, Oleg Pikhurko, and Anusch Taraz, \emph{Primality of trees}, J. Comb. \textbf{2} (2011), no.~4, 481--500.
+
+\bibitem{Ho2026}
+Dang~Dung Ho, \emph{Prime labelings of trees}, 2026, Preprint, arXiv:2610.02271.
+
+\bibitem{Kanetkar2009}
+Alka~V. Kanetkar, \emph{Prime labeling of grids}, AKCE Int. J. Graphs Comb. \textbf{6} (2009), no.~1, 135--142.
+
+\bibitem{Mathlib2020}
+{\noopsort{mathlib}}{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381.
+
+\bibitem{Pikhurko2007}
+Oleg Pikhurko, \emph{Trees are almost prime}, Discrete Math. \textbf{307} (2007), no.~11-12, 1455--1462.
+
+\bibitem{PomeranceSelfridge1980}
+Carl Pomerance and J.~L. Selfridge, \emph{Proof of {D}. {J}. {N}ewman's coprime mapping conjecture}, Mathematika \textbf{27} (1980), no.~1, 69--83.
+
+\bibitem{RobertsonSmall2009}
+Leanne Robertson and Ben Small, \emph{On {N}ewman's conjecture and prime trees}, Integers \textbf{9} (2009), 117--128, Paper No.~A10.
+
+\bibitem{RosserSchoenfeld1962}
+J.~Barkley Rosser and Lowell Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{SundaramPonrajSomasundaram2006}
+M.~Sundaram, R.~Ponraj, and S.~Somasundaram, \emph{On a prime labeling conjecture}, Ars Combin. \textbf{79} (2006), 205--209.
+
+\bibitem{Chebyshev1852}
+P.~Tchebichef, \emph{M\'emoire sur les nombres premiers}, J. Math. Pures Appl. (1) \textbf{17} (1852), 366--390.
+
+\bibitem{ToutDabboucyHowalla1982}
+A.~Tout, A.~N. Dabboucy, and K.~Howalla, \emph{Prime labeling of graphs}, Nat. Acad. Sci. Lett. \textbf{5} (1982), no.~11, 365--368.
+
+\bibitem{VilfredSomasundaramNicholas2002}
+V.~Vilfred, S.~Somasundaram, and T.~Nicholas, \emph{Classes of prime graphs}, Int. J. Management and Systems \textbf{18} (2002), no.~2, 217--226.
+
+\end{thebibliography}

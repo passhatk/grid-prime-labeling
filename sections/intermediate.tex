@@ -1,0 +1,524 @@
+\section{Intermediate grids}\label{sec:intermediate}
+
+Throughout this section $3\le m\le n$ and $N=mn$. We prove the following.
+
+\begin{theorem}[Intermediate grids]\label{thm:intermediate}
+If $3\le m\le n$ and $25{,}000\le mn\le 2^{84}$, then $\grid mn$ has a prime labeling.
+\end{theorem}
+
+The proof applies Corollary~\ref{cor:flow-mod30}, whose notation we keep: masks are pairs $M=(M_3,M_5)\in\{0,1\}^2$, with $c(0,0)=8$, $c(1,0)=4$, $c(0,1)=2$, $c(1,1)=1$. The range $[25{,}000,2^{84}]$ is divided into the fifteen intervals $[\Nlo,\Nhi]$ of Table~\ref{tab:intervals}; consecutive intervals share an endpoint. On each interval the argument uses $N$ only through the inequalities $\Nlo\le N\le\Nhi$. We choose the reserves (Section~\ref{sec:t3-reserves}), construct the bijection $\sigma$ (Section~\ref{sec:t3-bijection}), and then prove the inequality~\eqref{eq:general-strip-hall} with explicit numbers $\varepsilon(A,D)$ (Sections~\ref{sec:t3-common}--\ref{sec:t3-chain}). The last part proceeds in steps: each step uses a lower bound for $|N_\sigma(T)\cap U_D|$ that is valid for all sets $T$ of at least a given density, and thereby extends the range of densities for which~\eqref{eq:general-strip-hall} is known. For every interval and every compatible pair of masks, the steps are recorded in a \emph{certificate}. Checking a certificate means evaluating finitely many explicit expressions and comparing them; the lemmas of this section show that certificates that pass these checks imply the hypotheses of Corollary~\ref{cor:flow-mod30}.
+
+\begin{table}[ht]
+\centering
+\caption{The fifteen intervals and their parameters: the reserve density $\omega$; upper bounds $b_{\cQ}$ and $b_\infty$ for the number of distinct prime factors of an integer $x\le\Nhi$ in $\cQ$ and in $[1009,\infty)$, respectively; the number of cover thresholds (Section~\ref{sec:t3-cover}); the total number of steps for the nine pairs of masks; and the left-hand side of the budget inequality~\eqref{eq:t3-budget}, rounded up, which has to be at most $\omega$.}
+\label{tab:intervals}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrcccccc@{}}
+\toprule
+ & $\Nlo$ & $\Nhi$ & $\omega$ & $b_{\cQ}$ & $b_\infty$ & thresholds & steps & budget \\
+\midrule
+\tableinput{generated/gen-int-intervals}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Parameters and conventions}\label{sec:t3-params}
+
+Fix one of the intervals $[\Nlo,\Nhi]$ of Table~\ref{tab:intervals} with its parameters $\omega$, $b_{\cQ}$, $b_\infty$, and let $\Nlo\le N\le\Nhi$. We write
+\[
+\slo=\tfl{\sqrt{\Nlo}},\qquad h=\tfl{N/2},\qquad h_{\mathrm{lo}}=\tfl{\Nlo/2},\qquad W=\tfl{\omega h}.
+\]
+Since $m\le n$ we have $m\le\sqrt N$, and therefore
+\begin{equation}\label{eq:t3-m}
+\frac mN\le\frac1{\sqrt N}\le\frac1\slo .
+\end{equation}
+Let $\cQ$ be the set of the $164$ primes $q$ with $11\le q\le997$. The next prime after $997$ is $1009$, so every prime $p\ge11$ either belongs to $\cQ$ or satisfies $p\ge1009$. The parameters of Table~\ref{tab:intervals} satisfy
+\begin{equation}\label{eq:t3-P}
+\Nhi<1009^{\,b_\infty+1},\qquad \Nhi<\text{the product of the $b_{\cQ}+1$ smallest elements of $\cQ$},
+\end{equation}
+so that every positive integer $x\le\Nhi$ has at most $b_\infty$ distinct prime factors $p\ge1009$ and at most $b_{\cQ}$ distinct prime factors in $\cQ$. Moreover, in all fifteen intervals
+\begin{equation}\label{eq:t3-R0}
+\omega\le0.1999,\qquad \omega\slo\ge5,\qquad \omega h_{\mathrm{lo}}\ge65 .
+\end{equation}
+The inequalities~\eqref{eq:t3-P} and~\eqref{eq:t3-R0}, like the inequalities~\eqref{eq:t3-R1}--\eqref{eq:t3-R3} of Section~\ref{sec:t3-reserves}, concern only the parameters of the intervals. They are verified together with the certificates (Proposition~\ref{prop:t3-certificates}).
+
+\smallskip\noindent\emph{Exact evaluation.} With three exceptions, all quantities introduced below are rational numbers given by explicit formulas; the exceptions are the numbers $\vartheta_1$, $\vartheta_2$ and $\beta$ of Section~\ref{sec:t3-reserves}, which involve logarithms. Each quantity serves only as an upper bound or only as a lower bound, and the statements below are monotone in the corresponding sense. Accordingly, the certificates are evaluated in integer arithmetic: every quantity is replaced by an integer multiple of $10^{-9}$ (of $10^{-12}$ for the moment bounds of Section~\ref{sec:t3-moments}), rounded up if it serves as an upper bound and rounded down if it serves as a lower bound. Appendix~\ref{app:intermediate} describes the conventions and lists the data.
+
+\subsection{Reserves and prime counts}\label{sec:t3-reserves}
+
+Let $\pi(x)$ denote the number of primes not exceeding $x$. We use two classical elementary bounds, which go back to Chebyshev~\cite{Chebyshev1852}; we include the short proofs for the convenience of the reader.
+
+\begin{lemma}[Chebyshev bounds]\label{lem:chebyshev}
+The prime counting function satisfies the following bounds.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+\item For every integer $x\ge2$,\quad $\displaystyle\pi(x)\ \ge\ \frac{x\log2-\log(x+1)}{\log x}$.
+\item For every real $x>1$,\quad $\displaystyle\pi(x)\ \le\ \frac{4x\log2}{\log x}+\sqrt x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $b=\binom{x}{\tfl{x/2}}$. This is the largest of the $x+1$ binomial coefficients $\binom xj$, which add up to $2^x$; hence $b\ge2^x/(x+1)$. By Legendre's formula the exponent of a prime $p$ in $b$ is $\sum_{j\ge1}\bigl(\tfl{x/p^j}-\tfl{\tfl{x/2}/p^j}-\tfl{\tcl{x/2}/p^j}\bigr)$. Every summand is $0$ or $1$, and it is $0$ when $p^j>x$. So the exact power of $p$ dividing $b$ is at most $x$, and only primes $p\le x$ divide $b$. Hence $2^x/(x+1)\le b\le x^{\pi(x)}$, and taking logarithms gives~(a).
+
+(b) We first show $\prod_{p\le k}p\le4^k$ for every integer $k\ge1$, by induction on $k$. This is clear for $k\le2$, and for even $k>2$ the product is the same as for $k-1$. Let $k=2j+1\ge3$. Every prime $p$ with $j+2\le p\le2j+1$ divides $\binom{2j+1}{j}$, and $\binom{2j+1}{j}=\binom{2j+1}{j+1}\le\frac12\cdot2^{2j+1}=4^j$. With the induction hypothesis for $j+1$ we get $\prod_{p\le k}p\le4^{j+1}\cdot4^j=4^k$. Now let $x>1$. Every prime $p$ with $\sqrt x<p\le x$ satisfies $\log p>\frac12\log x$, so
+\[
+\bigl(\pi(x)-\pi(\sqrt x)\bigr)\tfrac12\log x\ \le\sum_{p\le x}\log p\ \le\ \tfl{x}\log4\ \le\ 2x\log2 ,
+\]
+and $\pi(\sqrt x)\le\sqrt x$.
+\end{proof}
+
+Define the \emph{wild} sets
+\begin{align*}
+\cO^{\mathrm w}&=\{q\le N: q \text{ prime},\ 32q>N\},\\
+\cE^{\mathrm w}&=\{2p\le N: p \text{ prime},\ p>\sqrt N\},\qquad
+\cE^{\mathrm{hi}}=\{2p\le N: p \text{ prime},\ 32p>N\}.
+\end{align*}
+The reserves $\cW_O$ and $\cW_E$ of Corollary~\ref{cor:flow-mod30} will be subsets of $\cO^{\mathrm w}$ and $\cE^{\mathrm w}$. Put
+\begin{gather*}
+\vartheta_1=\frac{\log2-\log(h_{\mathrm{lo}}+1)/h_{\mathrm{lo}}}{\log\tfl{\Nhi/2}},\qquad
+\vartheta_2=\frac{2\bigl(\log2-\log(\Nlo+1)/\Nlo\bigr)}{\log\Nhi},\\
+\beta=\frac{\log2}{4\log\tfl{\Nlo/32}}+\frac1{\tfl{\sqrt{8\Nlo}}} .
+\end{gather*}
+In each of the fifteen intervals the following three inequalities hold (Table~\ref{tab:primes}):
+\begin{align}
+\omega+\frac1\slo+\frac2{\Nlo-1}+\frac1{2\slo h_{\mathrm{lo}}}&\le\vartheta_1, \label{eq:t3-R1}\\
+\omega+\beta&\le\vartheta_2, \label{eq:t3-R2}\\
+\frac2\slo+\frac8{\Nlo-1}+\beta&\le\vartheta_1 . \label{eq:t3-R3}
+\end{align}
+
+\begin{lemma}[Reserves]\label{lem:t3-reserves}
+We have $\cE^{\mathrm{hi}}\subseteq\cE^{\mathrm w}$ and
+\[
+65\le W\le\frac N{10},\qquad m+2\le W,\qquad W\le|\cO^{\mathrm w}|,\qquad W\le|\cE^{\mathrm w}|,\qquad m+2\le|\cE^{\mathrm{hi}}| .
+\]
+\end{lemma}
+
+\begin{proof}
+The inclusion holds because $N/32\ge\sqrt N$. By~\eqref{eq:t3-R0}, $W\ge\tfl{\omega h_{\mathrm{lo}}}\ge65$ and $W\le\omega N/2\le N/10$. Since $\slo\le\sqrt N$ and $m\le\sqrt N$, we have $\omega N\ge\omega\slo m\ge5m$, hence $W>\omega h-1\ge\omega(N-1)/2-1\ge\frac52m-1.1\ge m+2$.
+
+\smallskip\noindent\emph{The set $\cE^{\mathrm w}$.} Its elements correspond to the primes $p$ with $\tfl{\sqrt N}<p\le h$, so $|\cE^{\mathrm w}|=\pi(h)-\pi(\tfl{\sqrt N})$. The function $x\mapsto\log(x+1)/x$ is decreasing for $x\ge1$ and takes the value $\log2$ at $x=1$. Hence the numerators in the definitions of $\vartheta_1$ and $\vartheta_2$ are positive, and since $h_{\mathrm{lo}}\le h\le\tfl{\Nhi/2}$, Lemma~\ref{lem:chebyshev}(a) gives
+\[
+\pi(h)\ \ge\ h\,\frac{\log2-\log(h+1)/h}{\log h}\ \ge\ \vartheta_1h .
+\]
+Among the positive integers up to $x$, only $2$ and the odd numbers from $3$ on can be prime, so $\pi(x)\le x/2+1$. Since $\slo\tfl{\sqrt N}\le N\le2h+1$ and $2h\ge N-1\ge\Nlo-1$,
+\[
+\pi(\tfl{\sqrt N})\ \le\ \frac{\tfl{\sqrt N}}2+1\ \le\ \frac h\slo+\frac1{2\slo}+1\ \le\ \Bigl(\frac1\slo+\frac1{2\slo h_{\mathrm{lo}}}+\frac2{\Nlo-1}\Bigr)h .
+\]
+By~\eqref{eq:t3-R1}, $|\cE^{\mathrm w}|\ge\omega h\ge W$.
+
+\smallskip\noindent\emph{The set $\cO^{\mathrm w}$.} Here $|\cO^{\mathrm w}|=\pi(N)-\pi(N/32)$, and Lemma~\ref{lem:chebyshev}(a) gives, as before, $\pi(N)\ge N(\log2-\log(N+1)/N)/\!\log N\ge\vartheta_2N/2$. By Lemma~\ref{lem:chebyshev}(b) with $x=N/32$,
+\begin{equation}\label{eq:t3-pi32}
+\pi(N/32)\ \le\ \frac{N\log2}{8\log(N/32)}+\sqrt{\frac N{32}}\ =\ \frac N2\Bigl(\frac{\log2}{4\log(N/32)}+\frac1{\sqrt{8N}}\Bigr)\ \le\ \beta\,\frac N2 .
+\end{equation}
+By~\eqref{eq:t3-R2}, $|\cO^{\mathrm w}|\ge(\vartheta_2-\beta)N/2\ge\omega N/2\ge W$.
+
+\smallskip\noindent\emph{The set $\cE^{\mathrm{hi}}$.} By~\eqref{eq:t3-pi32} and~\eqref{eq:t3-R3}, and since $N/2\le h+\frac12$ and $\beta<1$ (in fact $\beta<0.03$, because $\Nlo\ge25{,}000$),
+\[
+|\cE^{\mathrm{hi}}|=\pi(h)-\pi(N/32)\ \ge\ (\vartheta_1-\beta)h-\frac\beta2\ \ge\ \frac{2h}\slo+\frac{8h}{\Nlo-1}-\frac12\ \ge\ \frac{N-1}{\sqrt N}+4-\frac12\ >\ m+2 ,
+\]
+because $(N-1)/\sqrt N>\sqrt N-1\ge m-1$.
+\end{proof}
+
+By Lemma~\ref{lem:t3-reserves} we can fix, once and for all,
+\begin{itemize}[leftmargin=2em]
+\item a set $\cW_O\subseteq\cO^{\mathrm w}$ with $|\cW_O|=W$;
+\item a set $\cE_{\mathrm{bd}}\subseteq\cE^{\mathrm{hi}}$ with $|\cE_{\mathrm{bd}}|=m+2$, and a set $\cW_E$ with $\cE_{\mathrm{bd}}\subseteq\cW_E\subseteq\cE^{\mathrm w}$ and $|\cW_E|=W$.
+\end{itemize}
+By Corollary~\ref{cor:flow-mod30}, all elements of $\cW_O\cup\cW_E$ have mask $(0,0)$; so $\cW_O$ and $\cW_E$ are reserves in the sense of Section~\ref{sec:flow-hall}, and the sets $\cO'(A)$ and $\cE'(D)$ are defined as there. No element of $\cW_E$ is divisible by $7$.
+
+\subsection{The bijection \texorpdfstring{$\sigma$}{sigma}}\label{sec:t3-bijection}
+
+For $x\in\N$ define the \emph{weight}
+\[
+\WQ(x)=\sum_{q\in\cQ,\ q\mid x}\frac1q .
+\]
+For a mask $D$ let $\cE'_7(D)$ be the set of multiples of $7$ in $\cE'(D)$ and $\cE'_{\bar7}(D)=\cE'(D)\setminus\cE'_7(D)$. The bijection $\sigma$ places the even labels in column-major order as shown in Figure~\ref{fig:strips}(a): one strip for each mask and, between the strips of the masks $(0,1)$ and $(0,0)$, a \emph{safe strip} carrying the labels of $\cW_E$. Within the strip of $D$, the multiples of $7$ come first. Two further precautions concern the vertices of $U$ that have neighbors in two different strips: the first and the last column of the safe strip carry labels from $\cE_{\mathrm{bd}}$, and the last columns of the strips of $(0,0)$ and $(1,0)$ carry labels of smallest weight.
+
+\begin{lemma}[The bijection $\sigma$]\label{lem:t3-sigma}
+There exist integers $0\le c_1\le c_2\le c_3\le c_4\le N$ satisfying~\eqref{eq:cut-sizes} with the following properties. For the four masks put
+\[
+[c_D^-,c_D^+)=[0,c_1),\ [c_2,c_3),\ [c_3,c_4),\ [c_4,N)\qquad\text{for } D=(0,1),\ (0,0),\ (1,0),\ (1,1)
+\]
+respectively, and $V_D=V_{[c_D^-,c_D^+)}$. Then there are integers $d_D$ with
+\begin{equation}\label{eq:t3-cuts}
+c_1+2m\le c_2,\qquad c_D^-+m\le d_D,\qquad d_D+2m\le c_D^+\qquad(D\in\cM),
+\end{equation}
+and a bijection $\sigma\colon V\to\cE_N$ such that:
+\begin{enumerate}[label=\textup{($\sigma$\arabic*)}, leftmargin=2.6em]
+\item $\sigma$ maps $V_{[c_1,c_2)}$ onto $\cW_E$, and it maps $V_{[c_1,c_1+m)}\cup V_{[c_2-m,c_2)}$ into $\cE_{\mathrm{bd}}$;
+\item for every mask $D$, $\sigma$ maps $V_{[c_D^-,d_D)}$ onto $\cE'_7(D)$ and $V_{[d_D,c_D^+)}$ onto $\cE'_{\bar7}(D)$; in particular $\sigma(V_D)=\cE'(D)$;
+\item for $D\in\{(0,0),(1,0)\}$ the set $R_D=\sigma(V_{[c_D^+-m,c_D^+)})\subseteq\cE'_{\bar7}(D)$ satisfies $\WQ(e')\le\WQ(e)$ for all $e'\in R_D$ and all $e\in\cE'_{\bar7}(D)\setminus R_D$.
+\end{enumerate}
+In particular $c_2+m\le c_3$ and $c_3+m\le c_4$, so the cuts $c_1,\dots,c_4$ and $\sigma$ satisfy all the requirements of Corollary~\ref{cor:flow-mod30}.
+\end{lemma}
+
+\begin{proof}
+The function $c\mapsto|V_{[0,c)}|$ is non-decreasing on $\{0,\dots,N\}$, increases by at most one in each step, and takes the values $0$ and $|V|=|\cE_N|$. Since $\cE_N$ is the disjoint union of $\cW_E$ and the four sets $\cE'(D)$, there are cuts $c_1\le c_2\le c_3\le c_4$ satisfying~\eqref{eq:cut-sizes}, and for every $D$ there is $d_D\in[c_D^-,c_D^+]$ with $|V_{[c_D^-,d_D)}|=|\cE'_7(D)|$; then $|V_{[d_D,c_D^+)}|=|\cE'_{\bar7}(D)|$.
+
+By Lemma~\ref{lem:col-slices}(b), $|V_{[a,b)}|\le\tfl{(b-a)/2}+1$. Hence $|V_{[a,b)}|\ge m+1$ implies $b-a\ge2m$, and $|V_{[a,b)}|\ge(m+3)/2$ implies $b-a\ge m$. We check the three inequalities~\eqref{eq:t3-cuts}. First, $|V_{[c_1,c_2)}|=W\ge m+2$ by Lemma~\ref{lem:t3-reserves}. Second, among any $210$ consecutive integers exactly $c(D)$ are even, have mask $D$ and are divisible by $7$, and none of these lies in $\cW_E$; thus
+\[
+|\cE'_7(D)|\ \ge\ \Bigl\lfloor\frac N{210}\Bigr\rfloor\ \ge\ \frac{\sqrt N+3}2\ \ge\ \frac{m+3}2,
+\]
+where the middle inequality holds because $N\ge25{,}000$. Third, among any $210$ consecutive integers exactly $6c(D)$ are even, have mask $D$ and are not divisible by $7$, so $|\cE'_{\bar7}(D)|\ge6c(D)\tfl{N/210}-W\mathbf 1_{D=(0,0)}$. For $D\ne(0,0)$ this is at least $6(N/210-1)\ge\sqrt N+1\ge m+1$, and for $D=(0,0)$, using $W\le N/10$, it is at least $48(N/210-1)-N/10=9N/70-48\ge m+1$.
+
+It remains to define $\sigma$. The sets $V_{[c_1,c_1+m)}$ and $V_{[c_2-m,c_2)}$ are disjoint because $c_1+2m\le c_2$, and each has at most $\tfl{m/2}+1$ elements; so their union has at most $m+2=|\cE_{\mathrm{bd}}|$ elements, and there is a bijection $V_{[c_1,c_2)}\to\cW_E$ with~($\sigma$1). For $D\in\{(0,1),(1,1)\}$ choose arbitrary bijections as required in~($\sigma$2). For $D\in\{(0,0),(1,0)\}$ we have $d_D\le c_D^+-m$, so $z:=|V_{[c_D^+-m,c_D^+)}|\le|\cE'_{\bar7}(D)|$. Let $R_D$ consist of $z$ elements of $\cE'_{\bar7}(D)$ of smallest weight, that is, of the first $z$ elements when $\cE'_{\bar7}(D)$ is listed in order of non-decreasing weight. Map $V_{[c_D^+-m,c_D^+)}$ onto $R_D$, map $V_{[d_D,c_D^+-m)}$ onto $\cE'_{\bar7}(D)\setminus R_D$, and $V_{[c_D^-,d_D)}$ onto $\cE'_7(D)$. The last assertion of the lemma follows from~\eqref{eq:t3-cuts}.
+\end{proof}
+
+From now on $\sigma$, the cuts $c_1,\dots,c_4$, the integers $d_D$ and the sets $R_D$ are fixed as in Lemma~\ref{lem:t3-sigma}, and $U_D$ $(D\in\cM)$ are the sets of Corollary~\ref{cor:flow-mod30}:
+\[
+U_{(0,1)}=U_{[0,c_1)},\qquad U_{(0,0)}=U_{[c_2,c_3-m)},\qquad U_{(1,0)}=U_{[c_3,c_4-m)},\qquad U_{(1,1)}=U_{[c_4,N)} .
+\]
+We also need the following subsets. Let
+\[
+U_D^{\circ}=\{u\in U_D:\col(u)\ge d_D+m\}
+\]
+and define the \emph{border sets}
+\begin{align*}
+B_{(0,1)}&=V_{[c_1,c_1+m)}, & B_{(0,0)}&=V_{[c_2-m,c_2)}, & B_{(1,0)}&=B_{(1,1)}=\emptyset,\\
+L_{(1,0)}&=V_{[c_3-m,c_3)}, & L_{(1,1)}&=V_{[c_4-m,c_4)}, & L_{(0,1)}&=L_{(0,0)}=\emptyset .
+\end{align*}
+For $D\in\{(1,0),(1,1)\}$ let $D^-$ denote the mask of the strip that precedes the strip of $D$, that is, $(1,0)^-=(0,0)$ and $(1,1)^-=(1,0)$. By~($\sigma$1) and~($\sigma$3),
+\begin{equation}\label{eq:t3-border-labels}
+\sigma(B_D)\subseteq\cE_{\mathrm{bd}}\subseteq\cE^{\mathrm{hi}},\qquad \sigma(L_D)=R_{D^-}\subseteq\cE'_{\bar7}(D^-) .
+\end{equation}
+If $A\perp D$ and $D\in\{(1,0),(1,1)\}$, then also $A\perp D^-$: this is clear for $D^-=(0,0)$, and $A\perp(1,1)$ forces $A=(0,0)$.
+
+\begin{lemma}[Neighborhoods]\label{lem:t3-nbrs}
+Let $D$ be a mask and $u\in U_D$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+\item $N_G(u)\subseteq V_D\cup B_D\cup L_D$, and at most two neighbors of $u$ lie in $B_D\cup L_D$.
+\item If $u$ has a neighbor in $L_D$, then $\col(u)<c_D^-+m$.
+\item If $u\in U_D^\circ$, then $u$ has no neighbor in $L_D$, and no label $\sigma(v)$ with $v\in N_G(u)$ is divisible by $7$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:col-slices}(a), $|\col(v)-\col(u)|\le m$ for $v\in N_G(u)$. For $D=(0,1)$ we have $\col(u)<c_1$, so $\col(v)<c_1+m$ and $v\in V_{[0,c_1)}\cup V_{[c_1,c_1+m)}$. For $D=(0,0)$ we have $c_2\le\col(u)<c_3-m$, so $c_2-m\le\col(v)<c_3$. The cases $D=(1,0)$ and $D=(1,1)$ are analogous. In each case the neighbors outside $V_D$ lie on the other side of a single cut ($c_1$, $c_2$, $c_3$, $c_4$, respectively), so there are at most two of them by Lemma~\ref{lem:col-slices}(c).
+
+(b) If $v\in L_D$, then $\col(v)<c_D^-$ and $\col(u)\le\col(v)+m$.
+
+(c) Let $u\in U_D^\circ$ and $v\in N_G(u)$. Then $\col(v)\ge\col(u)-m\ge d_D\ge c_D^-+m$, so $v\notin L_D$, and by~(a) either $v\in V_{[d_D,c_D^+)}$ or $v\in B_D$. In the first case $7\nmid\sigma(v)$ by~($\sigma$2), in the second case by~\eqref{eq:t3-border-labels}.
+\end{proof}
+
+\subsection{Classes, scales and common factors}\label{sec:t3-common}
+
+We call the eight sets $\cO_N(M)$ and $\cE_N(M)$ $(M\in\cM)$ of Section~\ref{sec:flow-hall} \emph{classes}; a class is \emph{odd} or \emph{even}, and it has a mask. Let $\cC$ be a class with mask $M$. A pair $(\rho,K)$ of positive real numbers is a \emph{scale} for $\cC$ if
+\[
+\frac{c(M)N}{30}\ \le\ \rho K .
+\]
+In the applications $K$ is the cardinality of a set that is somewhat smaller than $\cC$, and the factor $\rho>1$ makes up for the difference. The conditions that define $\cC$, together with divisibility by an integer $d$ coprime to $30$, single out exactly $c(M)$ residues modulo $30d$. Hence, for every scale $(\rho,K)$ of $\cC$,
+\begin{equation}\label{eq:t3-crt}
+|\{x\in\cC: d\mid x\}|\ \le\ \frac{c(M)N}{30d}+c(M)\ \le\ \rho K\Bigl(\frac1d+\frac{30}{\Nlo}\Bigr)\qquad(\gcd(d,30)=1).
+\end{equation}
+We shall use three kinds of scales. Define, for a mask $M$,
+\begin{align*}
+\chi(M)&=\tfrac{15}8\,\omega\,\mathbf 1_{M=(0,0)}+\frac{30}{\Nlo}, &
+\chi_U(M)&=\begin{cases}\dfrac{60}{c(M)\Nlo}&\text{if } M\in\{(0,1),(1,1)\},\\[2ex]\dfrac1{c(M)}\Bigl(\dfrac{15}\slo+\dfrac{90}{\Nlo}\Bigr)&\text{if } M\in\{(0,0),(1,0)\},\end{cases}\\[1ex]
+\rho(M)&=\frac1{1-\chi(M)}, & \rho_U(M)&=\frac1{1-\chi(M)-\chi_U(M)} ,
+\end{align*}
+and for $\rho>0$
+\[
+\varphi(\rho)=\rho\Bigl(\frac17+\frac{30}{\Nlo}\Bigr),\qquad
+\eta(\rho)=\rho\Bigl(\frac{b_\infty}{1009}+\frac{30\,(b_{\cQ}+b_\infty)}{\Nlo}\Bigr).
+\]
+Since $\omega\le0.1999$ by~\eqref{eq:t3-R0}, and $\Nlo\ge25{,}000$ and $\slo\ge158$, we have $\chi(M)<0.377$ and $\chi_U(M)<0.025$. So $\chi(M)+\chi_U(M)<\frac12$ and these numbers are well defined; moreover $\rho(M)<1.61$ and $\varphi(\rho(M))<0.24$. Finally, for $D\in\{(1,0),(1,1)\}$ let
+\[
+\lambda(D)=\frac{\rho_U(D)}{c(D)}\Bigl(\frac{15}\slo+\frac{60}{\Nlo}\Bigr),
+\]
+and for every mask $D$ let
+\[
+\kappa(D)=1-\varphi(\rho_U(D))-\frac{\rho_U(D)}{c(D)}\Bigl(\frac{15}\slo+\frac{90}{\Nlo}\Bigr).
+\]
+
+\begin{lemma}[Scales]\label{lem:t3-scales}
+Let $M$ and $D$ be masks.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+\item $(\rho(M),|\cO'(M)|)$ is a scale for $\cO_N(M)$, and $(\rho(M),|\cE'(M)|)$ and $(\rho_U(M),|U_M|)$ are scales for $\cE_N(M)$.
+\item If $(\rho,K)$ is a scale for a class $\cC$, then $|\{x\in\cC:7\mid x\}|\le\varphi(\rho)K$, and for every prime $p>N/32$ we have $|\{x\in\cC:p\mid x\}|\le62\rho K/\Nlo$.
+\item $|U_D^\circ|\ge\kappa(D)\,|U_D|$.
+\item If $D\in\{(1,0),(1,1)\}$, then $|\{u\in U_D:\col(u)<c_D^-+m\}|\le\lambda(D)|U_D|$ and $|R_{D^-}|\le\lambda(D)|U_D|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\eqref{eq:general-crt} and the identity that precedes it, $|\cO'(M)|\ge c(M)N/30-W\mathbf 1_{M=(0,0)}-c(M)$, and the same holds for $|\cE'(M)|$. Here $W\le\omega N/2=\frac{15}8\omega\cdot\frac{8N}{30}$ and $c(M)=\frac{c(M)N}{30}\cdot\frac{30}N$, so both cardinalities are at least $(1-\chi(M))c(M)N/30$. By~\eqref{eq:strip-deficit}, $|U_M|\ge|\cE'(M)|-\Delta_M$, where $\Delta_M=2$ if $M\in\{(0,1),(1,1)\}$ and $\Delta_M=\tfl{m/2}+3$ otherwise. In the first case $\Delta_M=\frac{c(M)N}{30}\cdot\frac{60}{c(M)N}$, and in the second case, by~\eqref{eq:t3-m},
+\begin{equation}\label{eq:t3-half-column}
+\Delta_M\le\frac m2+3=\frac{c(M)N}{30}\cdot\frac1{c(M)}\Bigl(\frac{15m}N+\frac{90}N\Bigr)\le\frac{c(M)N}{30}\,\chi_U(M) .
+\end{equation}
+Hence $|U_M|\ge(1-\chi(M)-\chi_U(M))c(M)N/30$.
+
+(b) The first bound is~\eqref{eq:t3-crt} with $d=7$. For the second, \eqref{eq:t3-crt} with $d=p$ gives at most $\frac{c(M)N}{30}\bigl(\frac1p+\frac{30}N\bigr)<\frac{c(M)N}{30}\cdot\frac{62}N$ elements.
+
+(c) The set $U_D\setminus U_D^\circ$ is contained in $U_{[c_D^-,d_D)}\cup U_{[d_D,d_D+m)}$. By Lemma~\ref{lem:col-slices}(b) and~($\sigma$2) it has at most $(|\cE'_7(D)|+2)+(\tfl{m/2}+1)$ elements. By~(a) and~(b), $|\cE'_7(D)|\le\varphi(\rho_U(D))|U_D|$. Moreover, for every mask $D$,
+\[
+\frac m2+3\ =\ \frac{c(D)N}{30}\cdot\frac1{c(D)}\Bigl(\frac{15m}N+\frac{90}N\Bigr)\ \le\ \frac{\rho_U(D)}{c(D)}\Bigl(\frac{15}\slo+\frac{90}{\Nlo}\Bigr)|U_D| ,
+\]
+by~\eqref{eq:t3-m} and because $(\rho_U(D),|U_D|)$ is a scale for $\cE_N(D)$.
+
+(d) Both sets have at most $\tfl{m/2}+1$ elements by Lemma~\ref{lem:col-slices}(b), and $\frac m2+2\le\lambda(D)|U_D|$ by the computation in the proof of~(c), with $60$ in place of $90$.
+\end{proof}
+
+The next lemma is the basic estimate for common factors. It explains the role of the weight $\WQ$: the primes of $\cQ$ dividing $x$ are accounted for exactly, by $\WQ(x)$, and the larger primes by a crude bound.
+
+\begin{lemma}[Common factors]\label{lem:t3-conflict}
+Let $\cC$ be a class with mask $M$ and scale $(\rho,K)$, and let $X\subseteq\cC$. Let $x\in[1,N]$ be an integer whose parity differs from that of the elements of $\cC$ and whose mask is compatible with $M$. Assume that $7\nmid x$, or that no element of $X$ is divisible by $7$. Then
+\[
+|\{y\in X:\gcd(x,y)>1\}|\ \le\ \bigl(\rho\,\WQ(x)+\eta(\rho)\bigr)K .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $y\in X$ with $\gcd(x,y)>1$, and let $p$ be a common prime factor. Then $p\ne2$ because the parities differ, $p\notin\{3,5\}$ because the masks are compatible, and $p\ne7$ by assumption. So $p\ge11$, and either $p\in\cQ$ or $p\ge1009$. By~\eqref{eq:t3-crt}, for each prime $p\ge11$ at most $\rho K(1/p+30/\Nlo)$ elements of $X$ are divisible by $p$. By~\eqref{eq:t3-P}, at most $b_{\cQ}$ primes of $\cQ$ and at most $b_\infty$ primes $p\ge1009$ divide $x$. Summing over the prime factors $p\ge11$ of $x$ gives at most
+\[
+\rho K\Bigl(\sum_{q\in\cQ,\ q\mid x}\frac1q+\frac{b_\infty}{1009}+\frac{30(b_{\cQ}+b_\infty)}{\Nlo}\Bigr)=\bigl(\rho\,\WQ(x)+\eta(\rho)\bigr)K
+\]
+such elements $y$.
+\end{proof}
+
+\subsection{Moments of the weight}\label{sec:t3-moments}
+
+To control how often the weight is large we bound its moments over a class. Let $k\ge1$. For a tuple $\tau=(q_1,\dots,q_k)\in\cQ^k$ let $\operatorname{supp}\tau=\{q_1,\dots,q_k\}$ be the set of primes that occur in it, and put
+\[
+q_\tau=\prod_{i=1}^kq_i,\qquad P_\tau=\prod_{p\in\operatorname{supp}\tau}p,\qquad Q_\tau=\prod_{p\in\operatorname{supp}\tau}\tfl{\sqrt p}.
+\]
+Expanding the $k$th power of the sum that defines $\WQ(x)$, we obtain for every finite set $X\subseteq\N$
+\begin{equation}\label{eq:t3-expand}
+\sum_{x\in X}\WQ(x)^k=\sum_{\tau\in\cQ^k}\frac1{q_\tau}\,\bigl|\{x\in X:P_\tau\mid x\}\bigr| ,
+\end{equation}
+because $x$ is divisible by all of $q_1,\dots,q_k$ if and only if $P_\tau\mid x$. Consider the five sums
+\begin{gather*}
+\Lambda_{\le2}(k)=\sum_{|\operatorname{supp}\tau|\le2}\frac1{q_\tau P_\tau},\qquad
+\Lambda_{\ge3}(k)=\sum_{|\operatorname{supp}\tau|\ge3}\frac1{q_\tau P_\tau},\qquad
+\Lambda(k)=\Lambda_{\le2}(k)+\Lambda_{\ge3}(k),\\
+\Gamma_{\le2}(k)=\sum_{|\operatorname{supp}\tau|\le2}\frac1{q_\tau},\qquad
+\Theta(k)=\sum_{\tau}\frac1{q_\tau Q_\tau},
+\end{gather*}
+where $\tau$ ranges over $\cQ^k$. Note that $\Lambda(k)$ is the $k$th moment of $\WQ$ in the model in which the events $q\mid x$ $(q\in\cQ)$ are independent and have probability $1/q$.
+
+\begin{lemma}[Moment table]\label{lem:t3-table}
+For $k\in\{2,3,4,5,6,8\}$ the numbers $\Lambda(k)$, $\Lambda_{\le2}(k)$, $\Lambda_{\ge3}(k)$, $\Gamma_{\le2}(k)$ and $\Theta(k)$ are at most $10^{-12}$ times the corresponding entries of Table~\ref{tab:moments}.
+\end{lemma}
+
+\begin{proof}
+For a finite set $\cP$ of primes, $k\ge0$ and $j\ge0$ let $\Lambda_j(\cP;k)=\sum1/(q_\tau P_\tau)$, where the sum is over the tuples $\tau\in\cP^k$ with $|\operatorname{supp}\tau|=j$; thus $\Lambda_0(\cP;k)=\mathbf 1_{k=0}$. Let $q\notin\cP$ be a prime. Classifying the tuples in $(\cP\cup\{q\})^k$ by the set of positions at which $q$ occurs, of cardinality $i\ge0$, we obtain for $j\ge1$
+\begin{equation}\label{eq:t3-rec}
+\Lambda_j(\cP\cup\{q\};k)=\Lambda_j(\cP;k)+\sum_{i=1}^k\binom ki\frac1{q^{\,i+1}}\,\Lambda_{j-1}(\cP;k-i) ,
+\end{equation}
+since the $i$ occurrences of $q$ contribute the factor $q^{i}$ to $q_\tau$ and the factor $q$ to $P_\tau$. The analogous recursions hold for the sums of $1/q_\tau$ (with $q^{-i}$ in place of $q^{-i-1}$) and for the sums of $1/(q_\tau Q_\tau)$ over all tuples (with $q^{-i}\tfl{\sqrt q}^{-1}$). Starting from $\cP=\emptyset$ and adding the $164$ primes of $\cQ$ one at a time, in decreasing order, these recursions compute all five quantities for $k\le8$, keeping track of $j\in\{0,1,2\}$ and of the sum over $j\ge3$. The entries of Table~\ref{tab:moments} were obtained in this way in integer arithmetic in units of $10^{-18}$, with every division rounded up, and the results were rounded up to multiples of $10^{-12}$. Hence they are upper bounds.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Upper bounds for the moment sums of Section~\ref{sec:t3-moments}, in units of $10^{-12}$.}
+\label{tab:moments}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $\Lambda(k)$ & $\Lambda_{\le2}(k)$ & $\Lambda_{\ge3}(k)$ & $\Gamma_{\le2}(k)$ & $\Theta(k)$ \\
+\midrule
+$2$ & $2{,}615{,}546{,}220$ & $2{,}615{,}546{,}220$ & $0$ & $1{,}044{,}258{,}458{,}790$ & $33{,}756{,}654{,}912$ \\
+$3$ & $284{,}585{,}437$ & $266{,}263{,}095$ & $18{,}322{,}343$ & $90{,}192{,}847{,}371$ & $7{,}710{,}471{,}085$ \\
+$4$ & $36{,}423{,}857$ & $30{,}238{,}219$ & $6{,}185{,}639$ & $9{,}422{,}307{,}328$ & $1{,}934{,}185{,}401$ \\
+$5$ & $5{,}310{,}655$ & $3{,}721{,}962$ & $1{,}588{,}694$ & $1{,}078{,}988{,}607$ & $522{,}688{,}451$ \\
+$6$ & $862{,}352$ & $487{,}914$ & $374{,}439$ & $130{,}638{,}560$ & $150{,}182{,}395$ \\
+$8$ & $29{,}255$ & $9{,}635$ & $19{,}620$ & $2{,}179{,}920$ & $14{,}378{,}376$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since each entry of the table is rounded up separately, the entries in the columns $\Lambda_{\le2}(k)$ and $\Lambda_{\ge3}(k)$ may add up to one unit more than the entry in the column $\Lambda(k)$. From now on $\Lambda(k)$, $\Lambda_{\le2}(k)$, $\Lambda_{\ge3}(k)$, $\Gamma_{\le2}(k)$, $\Theta(k)$ denote the upper bounds of Table~\ref{tab:moments}, and $k$ always ranges over $\{2,3,4,5,6,8\}$. For a class $\cC$ with mask $M$ let $g(\cC)=3^{M_3}5^{M_5}$ if $\cC$ is odd and $g(\cC)=2\cdot3^{M_3}5^{M_5}$ if $\cC$ is even, so that every element of $\cC$ is a multiple of $g(\cC)$, and define for $\rho>0$
+\[
+\xi_k(\cC;\rho)=\rho\,\min\Bigl\{\Lambda_{\le2}(k)+\frac{30}{\Nlo}\,\Gamma_{\le2}(k)+\frac{30}{g(\cC)\,c(M)}\,\Lambda_{\ge3}(k),\ \ \Lambda(k)+\frac{30}\slo\,\Theta(k)\Bigr\}.
+\]
+
+\begin{lemma}[Moments]\label{lem:t3-moments}
+Let $\cC$ be a class with scale $(\rho,K)$ and let $X\subseteq\cC$. Then
+\[
+\sum_{x\in X}\WQ(x)^k\ \le\ \xi_k(\cC;\rho)\,K .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $X=\cC$. Let $M$ be the mask of $\cC$, and let $\tau\in\cQ^k$. The integer $P_\tau$ is coprime to $30$. By~\eqref{eq:t3-expand} it suffices to bound $|\{x\in\cC:P_\tau\mid x\}|$, which we do in two ways.
+
+\emph{First bound.} If $|\operatorname{supp}\tau|\le2$ we use~\eqref{eq:t3-crt}: the number is at most $\frac{c(M)N}{30P_\tau}+c(M)$. If $|\operatorname{supp}\tau|\ge3$, we use that every $x\in\cC$ is a multiple of $g(\cC)$, which is coprime to $P_\tau$; so the number is at most $N/(g(\cC)P_\tau)$. Summing over $\tau$ with the weights $1/q_\tau$ and using $c(M)N/30\le\rho K$ and $N\ge\Nlo$ gives
+\begin{align*}
+\sum_{x\in\cC}\WQ(x)^k&\le\frac{c(M)N}{30}\Lambda_{\le2}(k)+c(M)\,\Gamma_{\le2}(k)+\frac N{g(\cC)}\Lambda_{\ge3}(k)\\
+&\le\rho K\Bigl(\Lambda_{\le2}(k)+\frac{30}{\Nlo}\Gamma_{\le2}(k)+\frac{30}{g(\cC)\,c(M)}\Lambda_{\ge3}(k)\Bigr).
+\end{align*}
+
+\emph{Second bound.} If $P_\tau>N$, no element of $\cC$ is divisible by $P_\tau$. If $P_\tau\le N$, then $1\le\sqrt{N/P_\tau}\le\sqrt N/Q_\tau$, and~\eqref{eq:t3-crt} gives at most $\frac{c(M)N}{30P_\tau}+c(M)\sqrt N/Q_\tau$. Summing over $\tau$ and using $\sqrt N\ge\slo$,
+\[
+\sum_{x\in\cC}\WQ(x)^k\le\frac{c(M)N}{30}\Lambda(k)+c(M)\sqrt N\,\Theta(k)\le\rho K\Bigl(\Lambda(k)+\frac{30}{\slo}\Theta(k)\Bigr).\qedhere
+\]
+\end{proof}
+
+The first bound is the better one for small $N$: its error term $(30/\Nlo)\,\Gamma_{\le2}(k)$ is of order $1/N$, whereas the error term $(30/\slo)\,\Theta(k)$ of the second bound is of order $1/\sqrt N$. For large $N$ both error terms are negligible, and then the second bound is the better one when $k\ge3$, because in the first bound $\Lambda_{\ge3}(k)$ carries the factor $30/(g(\cC)\,c(M))$, which lies between $1$ and $\frac{15}4$. In the certificates of Section~\ref{sec:t3-proof} the minimum is attained by the first bound in the intervals $1$ to $10$ and, for $k\ge3$ and most classes, by the second bound in the intervals $12$ to $15$.
+
+\subsection{Labels of large weight}\label{sec:t3-cover}
+
+For small $N$ the moment bounds are wasteful for large values of the weight, and we count the labels of large weight directly. For $q_1<q_2$ in $\cQ$ with $q_1q_2\le\Nhi$, let $\ell(q_1,q_2)\ge2$ be the largest integer $\ell$ such that $\cQ$ has at least $\ell-2$ elements larger than $q_2$ and the product of $q_1$, $q_2$ and the $\ell-2$ smallest of them is at most $\Nhi$. If the two smallest prime factors in $\cQ$ of an integer $y\le\Nhi$ are $q_1<q_2$, then $y$ has at most $\ell(q_1,q_2)$ prime factors in $\cQ$.
+
+Let $t\ge0.13$ be a real number. We define a finite set $\cD_t$ of integers as follows. Call a pair $q_1<q_2$ of elements of $\cQ$ \emph{active} if $q_1q_2\le\Nhi$ and
+\[
+\frac1{q_1}+\frac{\ell(q_1,q_2)-1}{q_2}\ \ge\ t .
+\]
+For an active pair let $\cD'=\{q_1q_2\}$ and, if $1/q_1+1/q_2<t$ and $\ell(q_1,q_2)\ge3$, let
+\[
+\cD''=\Bigl\{q_1q_2q_3:\ q_3\in\cQ,\ q_3>q_2,\ q_1q_2q_3\le\Nhi,\ \frac1{q_1}+\frac1{q_2}+\frac{\ell(q_1,q_2)-2}{q_3}\ge t\Bigr\}.
+\]
+The \emph{cost} of a finite set $\cD$ of integers is $\sum_{d\in\cD}(1/d+30/\Nlo)$. The active pair contributes to $\cD_t$ the set $\cD''$ if $\cD''$ is defined and has smaller cost than $\cD'$, and the set $\cD'$ otherwise. Finally, $\cD_t$ is the union of these contributions over all active pairs, and $\delta(t)$ denotes its cost. The contributions of different pairs are disjoint, so $\delta(t)$ is the sum of their costs.
+
+\begin{lemma}[Cover]\label{lem:t3-cover}
+Let $t\ge0.13$. Every integer $y\in[1,\Nhi]$ with $\WQ(y)\ge t$ is divisible by an element of $\cD_t$. Consequently, if $\cC$ is a class with scale $(\rho,K)$, then
+\[
+|\{y\in\cC:\WQ(y)\ge t\}|\ \le\ \rho\,\delta(t)\,K .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q_1<q_2<\dots<q_j$ be the prime factors of $y$ in $\cQ$. Since $1/q_1\le1/11<0.13$, we have $j\ge2$. Moreover $q_1\cdots q_j\le y\le\Nhi$, hence $j\le\ell:=\ell(q_1,q_2)$, and
+\[
+t\le\WQ(y)=\sum_{i=1}^j\frac1{q_i}\le\frac1{q_1}+\frac{j-1}{q_2}\le\frac1{q_1}+\frac{\ell-1}{q_2} .
+\]
+So the pair $(q_1,q_2)$ is active. If it contributes $\cD'$, we are done, because $q_1q_2\mid y$. Otherwise $1/q_1+1/q_2<t$, which forces $j\ge3$, and $t\le1/q_1+1/q_2+(j-2)/q_3\le1/q_1+1/q_2+(\ell-2)/q_3$ together with $q_1q_2q_3\le y\le\Nhi$ shows that $q_1q_2q_3\in\cD''\subseteq\cD_t$. The second assertion follows from the first and from~\eqref{eq:t3-crt}, applied to each $d\in\cD_t$.
+\end{proof}
+
+The conditions that define the active pairs and the sets $\cD''$ are monotone: if one of them fails for some $q_2$ (respectively $q_3$), it fails for all larger ones. This makes the computation of $\delta(t)$ fast. Cover thresholds are used in the first five intervals only; they are listed in Table~\ref{tab:cover} together with the values of $\delta(t)$.
+
+\subsection{Three bounds for one strip}\label{sec:t3-hits}
+
+Fix compatible masks $A\perp D$. For $T\subseteq\cO'(A)$ we consider two situations, indexed by $i\in\{1,2\}$:
+\begin{align*}
+T^{(1)}&=T, & U^{(1)}&=U_D^\circ;\\
+T^{(2)}&=\{y\in T:7\nmid y\}, & U^{(2)}&=U_D .
+\end{align*}
+In both situations the prime $7$ plays no role: in the first, no label on a neighbor of a vertex of $U^{(1)}$ is divisible by $7$ (Lemma~\ref{lem:t3-nbrs}(c)), and in the second, no element of $T^{(2)}$ is. Put
+\begin{align*}
+\psi_X&=4\,\eta(\rho(A))+\mathbf 1_{D_3=0}\,\frac{124\,\rho(A)}{\Nlo}, &
+\psi_Y&=4\,\eta(\rho_U(D))+\mathbf 1_{D_3=0}\,\frac{120\,\rho_U(D)}{c(D)\,\Nlo},
+\end{align*}
+and for the two situations
+\begin{align*}
+\kappa_1&=\kappa(D), & \psi_{Y,1}&=\psi_Y, & \xi_{k,1}&=\xi_k(\cE_N(D);\rho_U(D)),\\
+\kappa_2&=1, & \psi_{Y,2}&=\psi_Y+\mathbf 1_{D_3=1}\lambda(D), & \xi_{k,2}&=\xi_{k,1}+\mathbf 1_{D_3=1}\,\frac{\lambda(D)\,\xi_k(\cE_N(D^-);\rho(D^-))}{1-\varphi(\rho(D^-))} .
+\end{align*}
+Recall that $D_3=0$ means $D\in\{(0,1),(0,0)\}$, the two strips adjacent to the safe strip, and $D_3=1$ means $D\in\{(1,0),(1,1)\}$, the two strips that have a predecessor $D^-$.
+
+\begin{proposition}[Bounds X, Y and C]\label{prop:t3-hits}
+Let $A\perp D$, let $i\in\{1,2\}$, let $T\subseteq\cO'(A)$, and let $a>0$ be a real number with $|T^{(i)}|\ge a\,|\cO'(A)|$.
+\begin{enumerate}[leftmargin=2.4em]
+\item[\textup{(X)}] If $a>\psi_X$, then for every $k$
+\[
+|N_\sigma(T)\cap U_D|\ \ge\ \Bigl(\kappa_i-\frac{4^k\,\xi_{k,i}\,\rho(A)^k}{(a-\psi_X)^k}\Bigr)|U_D| .
+\]
+\item[\textup{(Y)}] If $r>0$ and $\xi_k(\cO_N(A);\rho(A))\le a\,r^k$ for some $k$, then
+\[
+|N_\sigma(T)\cap U_D|\ \ge\ \bigl(\kappa_i-\psi_{Y,i}-4\rho_U(D)\,r\bigr)|U_D| .
+\]
+\item[\textup{(C)}] If $t\ge0.13$ and $\rho(A)\,\delta(t)<a$, then
+\[
+|N_\sigma(T)\cap U_D|\ \ge\ \bigl(\kappa_i-\psi_{Y,i}-4\rho_U(D)\,t\bigr)|U_D| .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $N_\sigma(T)\supseteq N_\sigma(T^{(i)})$ and $|U^{(i)}|\ge\kappa_i|U_D|$ by Lemma~\ref{lem:t3-scales}(c), it suffices to bound the number of vertices of $U^{(i)}$ that do not belong to $N_\sigma(T^{(i)})$. We use the scales of Lemma~\ref{lem:t3-scales}(a) and write $\rho_O=\rho(A)$, $\rho_U=\rho_U(D)$. By Lemma~\ref{lem:t3-nbrs} and~\eqref{eq:t3-border-labels}, the neighbors $v$ of a vertex $u\in U^{(i)}$ are of three types:
+\begin{itemize}[leftmargin=2em]
+\item $v\in V_D$, and then $\sigma(v)\in\cE'(D)$;
+\item $v\in B_D$, and then $\sigma(v)=2p$ for a prime $p>N/32$; this occurs only if $D_3=0$, and for at most two neighbors of $u$;
+\item $v\in L_D$, and then $\sigma(v)\in R_{D^-}$ has mask $D^-\perp A$; this occurs only if $D_3=1$, $i=2$ and $\col(u)<c_D^-+m$.
+\end{itemize}
+For neighbors of the first and the third type, Lemma~\ref{lem:t3-conflict} is applicable to $x=\sigma(v)$ and subsets of $T^{(i)}$, and to $x\in T^{(i)}$ and sets of such labels, by the remark on the prime $7$ made above.
+
+\smallskip\noindent(X) Let $u\in U^{(i)}\setminus N_\sigma(T^{(i)})$. Then every $y\in T^{(i)}$ has a common factor with $\sigma(v)$ for some $v\in N_G(u)$. For $v\in V_D\cup L_D$, Lemma~\ref{lem:t3-conflict} with $\cC=\cO_N(A)$ and $X=T^{(i)}$ shows that at most $(\rho_O\WQ(\sigma(v))+\eta(\rho_O))|\cO'(A)|$ elements $y\in T^{(i)}$ have a common factor with $\sigma(v)$. For $v\in B_D$, an odd $y$ has a common factor with $\sigma(v)=2p$ only if $p\mid y$, which happens for at most $62\rho_O|\cO'(A)|/\Nlo$ elements by Lemma~\ref{lem:t3-scales}(b). As $u$ has at most four neighbors, we get
+\[
+a\,|\cO'(A)|\le|T^{(i)}|\le\bigl(\rho_O\,Z(u)+\psi_X\bigr)|\cO'(A)|,\qquad\text{where } Z(u)=\sum_{v\in N_G(u)\cap(V_D\cup L_D)}\WQ(\sigma(v)) .
+\]
+Thus $Z(u)\ge\zeta:=(a-\psi_X)/\rho_O>0$. By convexity, $Z(u)^k\le4^{k-1}\sum_v\WQ(\sigma(v))^k$, the sum being over the same at most four vertices $v$. Every $v\in V$ is adjacent to at most four vertices $u$, so by Markov's inequality
+\[
+\bigl|U^{(i)}\setminus N_\sigma(T^{(i)})\bigr|\ \le\ \frac1{\zeta^k}\sum_{u\in U^{(i)}}Z(u)^k\ \le\ \frac{4^k}{\zeta^k}\Bigl(\sum_{e\in\cE'(D)}\WQ(e)^k+\sum_{e\in R}\WQ(e)^k\Bigr),
+\]
+where $R=R_{D^-}$ if $i=2$ and $D_3=1$, and $R=\emptyset$ otherwise. By Lemma~\ref{lem:t3-moments} with the scale $(\rho_U,|U_D|)$, the first sum is at most $\xi_{k,1}|U_D|$. For the second sum, recall from~($\sigma$3) that $R_{D^-}$ consists of elements of smallest weight in $\cE'_{\bar7}(D^-)$; hence the average of $\WQ^k$ over $R_{D^-}$ does not exceed its average over $\cE'_{\bar7}(D^-)$. By Lemma~\ref{lem:t3-scales}(b) with the scale $(\rho(D^-),|\cE'(D^-)|)$ we have $|\cE'_{\bar7}(D^-)|\ge(1-\varphi(\rho(D^-)))|\cE'(D^-)|$, and by Lemma~\ref{lem:t3-moments} with the same scale and Lemma~\ref{lem:t3-scales}(d),
+\[
+\sum_{e\in R_{D^-}}\WQ(e)^k\ \le\ \frac{|R_{D^-}|}{|\cE'_{\bar7}(D^-)|}\sum_{e\in\cE'(D^-)}\WQ(e)^k\ \le\ \frac{\lambda(D)\,\xi_k(\cE_N(D^-);\rho(D^-))}{1-\varphi(\rho(D^-))}\,|U_D| .
+\]
+Altogether $|U^{(i)}\setminus N_\sigma(T^{(i)})|\le4^k\xi_{k,i}\zeta^{-k}|U_D|$, which is~(X).
+
+\smallskip\noindent(Y) We first show that $T^{(i)}$ contains an element $y$ with $\WQ(y)\le r$. Otherwise, by Lemma~\ref{lem:t3-moments} with the scale $(\rho_O,|\cO'(A)|)$,
+\[
+|T^{(i)}|\,r^k<\sum_{y\in T^{(i)}}\WQ(y)^k\le\xi_k(\cO_N(A);\rho_O)\,|\cO'(A)|\le a\,r^k\,|\cO'(A)|\le|T^{(i)}|\,r^k,
+\]
+a contradiction; note that $T^{(i)}\ne\emptyset$ because $a>0$. Fix such a $y$. A vertex $u\in U^{(i)}$ that is not in $N_\sigma(\{y\})$ has a neighbor $v$ such that $y$ and $\sigma(v)$ have a common factor, and we count these vertices $u$ according to the type of $v$. Let $F\subseteq\cE'(D)$ be the set of labels of the vertices of $V_D$ that are adjacent to a vertex of $U^{(i)}$. By Lemma~\ref{lem:t3-conflict} with $\cC=\cE_N(D)$, $X=F$, $x=y$ and the scale $(\rho_U,|U_D|)$, at most $(\rho_U\WQ(y)+\eta(\rho_U))|U_D|$ elements of $F$ have a common factor with $y$; each of them is the label of a single vertex, which has at most four neighbors. Next, $y\le N$ is divisible by at most one prime $p>N/32$, since $(N/32)^2>N$; so at most one vertex $v\in B_D$ carries a label that is not coprime to $y$, it has at most four neighbors, and $4\le120\rho_U|U_D|/(c(D)N)$ because $(\rho_U,|U_D|)$ is a scale for $\cE_N(D)$. Finally, the vertices $u\in U^{(i)}$ that have a neighbor in $L_D$ satisfy $\col(u)<c_D^-+m$, and there are at most $\lambda(D)|U_D|$ of them by Lemma~\ref{lem:t3-scales}(d). In total,
+\[
+\bigl|U^{(i)}\setminus N_\sigma(\{y\})\bigr|\ \le\ \bigl(4\rho_U\,r+\psi_{Y,i}\bigr)|U_D| .
+\]
+
+\smallskip\noindent(C) By Lemma~\ref{lem:t3-cover} with the scale $(\rho_O,|\cO'(A)|)$, fewer than $a|\cO'(A)|\le|T^{(i)}|$ elements $y\in\cO'(A)$ satisfy $\WQ(y)\ge t$. So $T^{(i)}$ contains an element $y$ with $\WQ(y)<t$, and we conclude as in~(Y) with $r=t$.
+\end{proof}
+
+\subsection{Chains of levels}\label{sec:t3-chain}
+
+A \emph{step} for the pair $(A,D)$ consists of one of the two situations $i\in\{1,2\}$ of Section~\ref{sec:t3-hits}, which we call the \emph{kind} of the step, and one of the bounds of Proposition~\ref{prop:t3-hits} together with its parameters: $\mathrm X_k$, $\mathrm Y_{k,r}$ or $\mathrm C_t$. The \emph{value} $H(a)\in[0,1]$ of a step at a level $a\in(0,1]$ is defined as follows. Put $a'=a$ if $i=1$ and $a'=a-\varphi(\rho(A))$ if $i=2$. If $a'>0$ and the hypothesis of the respective bound holds with $a'$ in place of $a$ (that is, $a'>\psi_X$, or $\xi_k(\cO_N(A);\rho(A))\le a'r^k$, or $\rho(A)\delta(t)<a'$), then $H(a)$ is the factor of $|U_D|$ on the right-hand side of that bound, evaluated at $a'$, or $0$ if this factor is negative. In all other cases $H(a)=0$.
+
+\begin{lemma}\label{lem:t3-step}
+Let $H$ be the value function of a step for the pair $(A,D)$, let $a\in(0,1]$, and let $T\subseteq\cO'(A)$ with $|T|\ge a\,|\cO'(A)|$. Then $|N_\sigma(T)\cap U_D|\ge H(a)\,|U_D|$.
+\end{lemma}
+
+\begin{proof}
+We may assume $H(a)>0$. If $i=1$, then $T^{(1)}=T$ and the claim is Proposition~\ref{prop:t3-hits}. If $i=2$, then by Lemma~\ref{lem:t3-scales}(b) at most $\varphi(\rho(A))|\cO'(A)|$ elements of $\cO'(A)$ are divisible by $7$, so $|T^{(2)}|\ge a'|\cO'(A)|$ with $a'>0$, and the claim is again Proposition~\ref{prop:t3-hits}.
+\end{proof}
+
+\begin{proposition}[Chain of levels]\label{prop:t3-chain}
+Let $A\perp D$, let $\varepsilon\in(0,1]$, and let $H_1,\dots,H_J$ be the value functions of a sequence of steps for $(A,D)$. Let $a_0,a_1,\dots,a_J\in(0,1]$ be real numbers with
+\[
+a_0\le\varepsilon,\qquad a_j\le H_j(a_{j-1})+\varepsilon\quad(1\le j\le J),\qquad a_J=1 .
+\]
+Then every $T\subseteq\cO'(A)$ satisfies
+\begin{equation}\label{eq:t3-goal}
+|N_\sigma(T)\cap U_D|\ \ge\ \Bigl(\frac{|T|}{|\cO'(A)|}-\varepsilon\Bigr)|U_D| .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We show by induction on $j$ that~\eqref{eq:t3-goal} holds for all $T\subseteq\cO'(A)$ with $|T|\le a_j|\cO'(A)|$; for $j=J$ this is the assertion. For $j=0$ the right-hand side of~\eqref{eq:t3-goal} is not positive. Let $j\ge1$ and $|T|\le a_j|\cO'(A)|$. If $|T|\le a_{j-1}|\cO'(A)|$, we use the induction hypothesis. Otherwise $|T|\ge a_{j-1}|\cO'(A)|$, and Lemma~\ref{lem:t3-step} gives
+\[
+|N_\sigma(T)\cap U_D|\ \ge\ H_j(a_{j-1})\,|U_D|\ \ge\ (a_j-\varepsilon)\,|U_D|\ \ge\ \Bigl(\frac{|T|}{|\cO'(A)|}-\varepsilon\Bigr)|U_D| .\qedhere
+\]
+\end{proof}
+
+In the certificates, $a_0=\varepsilon$ and $a_j=\min(1,H_j(a_{j-1})+\varepsilon)$, where the value $H_j(a_{j-1})$ is replaced by a lower bound that is a multiple of $10^{-9}$. The mechanism is best understood from an example; Table~\ref{tab:example} shows a complete chain of eleven steps. For small sets $T$ one uses the bound~(Y): a set of density $a$ must contain a label of weight at most $r\approx(\xi_k/a)^{1/k}$, and a single such label can be placed on all but a fraction of about $4r$ of the vertices. For large sets one uses the bound~(X): a vertex that cannot receive any label of $T$ must have neighbors whose labels have large total weight, and such vertices are rare. Steps of the second kind discard the multiples of $7$ in $T$, so they are available only at levels $a>\varphi(\rho(A))\approx\frac17$; below that level only steps of the first kind apply. Steps of the first kind lose nothing in the level, but they use only the part $U_D^\circ$ of the strip, so their value never exceeds $\kappa_1<\frac67$; hence every chain ends with steps of the second kind. The loss $\varepsilon$ is essentially the level at which the first step becomes effective.
+
+\subsection{Proof of Theorem~\ref{thm:intermediate}}\label{sec:t3-proof}
+
+A \emph{certificate} for an interval consists of a number $\varepsilon(A,D)\in(0,1]$ and a finite sequence of steps for each of the nine compatible pairs $(A,D)$. It is \emph{valid} if for every pair there are numbers $a_0,\dots,a_J$ as in Proposition~\ref{prop:t3-chain}, and if
+\begin{multline}\label{eq:t3-budget}
+\Bigl(\frac15-\omega\Bigr)\varepsilon_{00,00}+\frac15\bigl(\varepsilon_{00,10}+\varepsilon_{10,00}\bigr)
++\frac1{15}\bigl(\varepsilon_{00,01}+\varepsilon_{00,11}+\varepsilon_{10,01}+\varepsilon_{01,00}+\varepsilon_{01,10}+\varepsilon_{11,00}\bigr)\\
++\frac4\slo+\frac{104}{\Nlo}\ \le\ \omega ,
+\end{multline}
+where we write $\varepsilon_{A_3A_5,D_3D_5}$ for $\varepsilon(A,D)$.
+
+\begin{proposition}\label{prop:t3-certificates}
+For each of the fifteen intervals of Table~\ref{tab:intervals} there is a valid certificate, and the conditions~\eqref{eq:t3-P}, \eqref{eq:t3-R0}, \eqref{eq:t3-R1}, \eqref{eq:t3-R2} and~\eqref{eq:t3-R3} hold.
+\end{proposition}
+
+\begin{proof}
+The certificates are contained in the file \file{data/intermediate_certificates.json} of the ancillary material; the numbers $\varepsilon(A,D)$ are listed in Table~\ref{tab:eps}. The fifteen certificates comprise $1{,}831$ steps. Their validity and the five conditions are verified by direct computation, as described in Section~\ref{sec:t3-params} and Appendix~\ref{app:intermediate}. This computation has been carried out by two separate implementations of the same specification: inside the kernel of Lean (Section~\ref{sec:lean}), and by the script \file{checkers/check_intermediate.py}, which uses only integer arithmetic and runs in less than a second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intermediate}]
+Let $3\le m\le n$ with $25{,}000\le N=mn\le2^{84}$, and choose an interval of Table~\ref{tab:intervals} that contains $N$. We verify the hypotheses of Corollary~\ref{cor:flow-mod30} for $W=\tfl{\omega h}$. By Lemma~\ref{lem:t3-reserves}, $65\le W\le N/10$, and the sets $\cW_O$, $\cW_E$ fixed after that lemma have the required form. Lemma~\ref{lem:t3-sigma} provides the cuts and the bijection $\sigma$. By Propositions~\ref{prop:t3-certificates} and~\ref{prop:t3-chain}, the inequality~\eqref{eq:general-strip-hall} holds for all $A\perp D$ and all $T_A\subseteq\cO'(A)$, with the numbers $\varepsilon(A,D)$ of the certificate.
+
+It remains to derive the budget inequality~\eqref{eq:budget-mod30}. For $\cP_0=\{3,5\}$ we have $\mu(A,D)=\frac15$ for the three pairs $((0,0),(0,0))$, $((0,0),(1,0))$, $((1,0),(0,0))$ and $\mu(A,D)=\frac1{15}$ for the six other compatible pairs. By~\eqref{eq:t3-R0}, $W>\omega h-1\ge\omega N/2-2$. Therefore $\widetilde\mu((0,0),(0,0))=\frac N{10}-W\le\frac N2\bigl(\frac15-\omega\bigr)+2$, and since $\varepsilon(A,D)\le1$, the inequality~\eqref{eq:t3-budget} gives
+\[
+\sum_{A\perp D}\varepsilon(A,D)\,\widetilde\mu(A,D)+2m+48\ \le\ \frac N2\Bigl(\omega-\frac4\slo-\frac{104}{\Nlo}\Bigr)+2+2m+48\ \le\ \frac{\omega N}2-2\ <\ W .
+\]
+Here the second inequality uses $\frac N2\cdot\frac4\slo\ge2m$, which holds by~\eqref{eq:t3-m}, and $\frac N2\cdot\frac{104}{\Nlo}\ge52$. Corollary~\ref{cor:flow-mod30} now shows that $\grid mn$ has a prime labeling.
+\end{proof}
+
+\begin{remark}\label{rem:t3-range}
+The two ends of the range $[25{,}000,2^{84}]$ are dictated by the method. At the lower end, the budget inequality~\eqref{eq:t3-budget} is nearly tight in the first interval (Table~\ref{tab:intervals}): there the terms $4/\slo+104/\Nlo$ alone amount to $0.0295$ of the available $\omega=0.0655$, and~\eqref{eq:t3-R1} does not allow $\omega$ to be increased by more than $0.0005$. At the upper end, the lower bound of Lemma~\ref{lem:chebyshev}(a) only yields $|\cE^{\mathrm w}|\gtrsim\frac N2\cdot\frac{\log2}{\log(N/2)}$, so that the reserve density must satisfy $\omega<1/83$ at $N=2^{84}$, while the budget inequality requires $\omega>0.0107$ there. Sharper explicit estimates for $\pi(x)$, such as those of Rosser and Schoenfeld~\cite{RosserSchoenfeld1962}, would extend the range, but this is not needed: for $N\ge10^{25}$ a different argument applies (Section~\ref{sec:asymptotic}), and $10^{25}<2^{84}$.
+\end{remark}

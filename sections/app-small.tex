@@ -1,0 +1,40 @@
+\section{Explicit paths and labelings for Section~\ref{sec:small}}\label{app:small}
+
+Table~\ref{tab:grids} gives the prime labelings of $\grid45$ and $\grid{11}{11}$ that are used in the proof of Theorem~\ref{thm:small}; they are not of the form of Theorem~\ref{thm:snake}. Table~\ref{tab:paths} lists the $37$ Hamiltonian paths used in that proof. For a pair $(m,n)$ without mark, the entry is a Hamiltonian path $(v_0,\dots,v_{n-1})$ of $\Gamma_m$ on $\{0,\dots,n-1\}$. For a pair marked ${}^{\top}$, the entry is a Hamiltonian path $(v_0,\dots,v_{m-1})$ of $\Gamma_n$ on $\{0,\dots,m-1\}$, which is used for the transposed grid. The same data are contained, in machine-readable form, in the file \file{data/small_grid_certificates.json}, and they are verified by the script \file{checkers/check_small.py}.
+
+\begin{table}[H]
+\centering
+\caption{Prime labelings of $\grid45$ and $\grid{11}{11}$.}
+\label{tab:grids}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\tableinput{generated/gen-small-grid-4x5}
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+\tableinput{generated/gen-small-grid-11x11}
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\footnotesize
+\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.86\textwidth}@{}}
+\caption{Explicit Hamiltonian paths.}\label{tab:paths}\\
+\toprule
+$(m,n)$ & Path\\
+\midrule
+\endfirsthead
+\toprule
+$(m,n)$ & Path\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tableinput{generated/gen-small-paths}
+\end{longtable}
+}

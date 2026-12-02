@@ -1,0 +1,314 @@
+\section{Large grids}\label{sec:asymptotic}
+
+In this section we prove the following theorem and complete the proof of Theorem~\ref{thm:main}.
+
+\begin{theorem}[Large grids]\label{thm:asymptotic}
+If $3\le m\le n$ and $mn\ge10^{25}$, then $\grid mn$ has a prime labeling.
+\end{theorem}
+
+Throughout the section $3\le m\le n$ and $N=mn\ge10^{25}$; in particular $m\le\sqrt N$ and $\log N\ge25\log10>57.56$. We apply Corollary~\ref{cor:flow-mod210}. Thus $\cP_0=\{3,5,7\}$, masks are triples $M\in\{0,1\}^3$, there are eight of them, $c(M)\le c(0)=48$, and two integers of opposite parity with compatible masks can only have common prime factors $q\ge11$.
+
+\smallskip\noindent\emph{Outline.} The even labels of each mask $D$ are placed on a diagonal strip $V_D$ by a bijection $\sigma_D\colon V_D\to\cE'(D)$, and we have to show that $\sigma_D$ can be chosen such that~\eqref{eq:general-strip-hall} holds with $\varepsilon(A,D)=W/N$. For a single odd label $y$, the number of vertices of $U_D$ that accept $y$ is governed by the quantity $\Phi(y)=\prod_{q\mid y,\,q\ge11}(1-1/q)$: under a random bijection, a vertex accepts $y$ with probability about $\Phi(y)^4$ (Lemma~\ref{lem:t2-random}), and this is established with explicit constants by a truncated sieve (Lemma~\ref{lem:t2-sieve}). Labels with small $\Phi(y)$ are rare, because the sixteenth moment of $1/\Phi$ is bounded (Lemma~\ref{lem:t2-moment}). Consequently a set $T$ of odd labels of density $\alpha<\frac12$ contains many labels that are accepted, on average over the bijection, by more than $(\alpha-W/N)\,|U_D|$ vertices; a second-moment argument and a union bound over a geometric sequence of densities show that for a suitable bijection one of them is accepted by at least $(\alpha-W/N)\,|U_D|$ vertices, for all such $T$ simultaneously (Lemma~\ref{lem:t2-exists}). For $\alpha\ge\frac12$ one label is not enough, and we argue from the side of the vertices instead; this part is deterministic and holds for every bijection (Lemma~\ref{lem:t2-dense}).
+
+\subsection{Reserves and strips}\label{sec:t2-reserves}
+
+Let
+\[
+W=\Bigl\lfloor\frac N{30\,\tfl{\log_2N}}\Bigr\rfloor,\qquad\varepsilon=\frac WN,
+\]
+and define the wild sets
+\[
+\cO^{\mathrm w}=\{1\}\cup\{q\le N:q\text{ prime},\ 8q>N\},\qquad
+\cE^{\mathrm w}=\{2p\le N:p\text{ prime},\ p>\sqrt N\}.
+\]
+
+\begin{lemma}[Reserves]\label{lem:t2-reserves}
+We have
+\[
+\frac N{45\log N}\le W\le\frac N{40\log N},\qquad 80m+4000\le W\le\frac N{14},\qquad W\le|\cO^{\mathrm w}|,\qquad W\le|\cE^{\mathrm w}| .
+\]
+\end{lemma}
+
+\begin{proof}
+We shall use that $\log z\le8z^{1/8}$ for $z>0$, which follows from $\log t<t$ applied to $t=z^{1/8}$. In particular $\sqrt N\log N\le8N^{5/8}\le10^{-8}N$, since $N^{3/8}\ge10^{9}$.
+
+Let $k=\tfl{\log_2N}$, so that $k\log2\le\log N<(k+1)\log2$. With $0.693<\log2<0.6932$ we get $30k>43.27\log N-30\ge40\log N$ and $30k\le43.3\log N$. Hence $W\le N/(30k)\le N/(40\log N)\le N/14$ and
+\[
+W\ \ge\ \frac N{43.3\log N}-1\ \ge\ \frac N{45\log N}\ \ge\ \frac{N^{7/8}}{360}\ \ge\ 80\sqrt N+4000\ \ge\ 80m+4000 ,
+\]
+where the second inequality holds because $(\frac1{43.3}-\frac1{45})N\ge\log N$, the third because $\log N\le8N^{1/8}$, and the fourth because $N^{3/8}\ge10^9$.
+
+For the last two inequalities we use Lemma~\ref{lem:chebyshev}. Part~(a) of that lemma gives $\pi(z)\ge0.69\,z/\!\log z$ for all integers $z\ge10^{24}$, because $\log(z+1)\le0.003z$. The elements of $\cE^{\mathrm w}$ correspond to the primes $p$ with $\sqrt N<p\le N/2$. Since $\tfl{N/2}\ge(N-1)/2\ge10^{24}$ and $\sqrt N\log N\le10^{-8}N$,
+\[
+|\cE^{\mathrm w}|\ \ge\ \pi(\tfl{N/2})-\sqrt N\ \ge\ \frac{0.69\,(N-1)}{2\log N}-\sqrt N\ \ge\ \frac{0.3\,N}{\log N} .
+\]
+Since $\log(N/8)\ge\log N-2.08\ge0.963\log N$, Lemma~\ref{lem:chebyshev}(b) gives $\pi(N/8)\le\frac{N\log2}{2\log(N/8)}+\sqrt N\le\frac{0.36\,N}{\log N}+\sqrt N$, and therefore, using $\sqrt N\log N\le10^{-8}N$ once more,
+\[
+|\cO^{\mathrm w}|\ \ge\ \pi(N)-\pi(N/8)\ \ge\ \frac{(0.69-0.36)\,N}{\log N}-\sqrt N\ \ge\ \frac{0.3\,N}{\log N} .
+\]
+Finally $0.3\,N/\!\log N>N/(40\log N)\ge W$.
+\end{proof}
+
+By Lemma~\ref{lem:t2-reserves} we can fix sets $\cW_O\subseteq\cO^{\mathrm w}$ and $\cW_E\subseteq\cE^{\mathrm w}$ of cardinality $W$, and $W$ is admissible in Corollary~\ref{cor:flow-mod210}. As in Section~\ref{sec:intermediate}, we call the sixteen sets $\cO_N(M)$ and $\cE_N(M)$ $(M\in\cM)$ of Section~\ref{sec:flow-hall} \emph{classes}. For a class $\cC$ with mask $M$ we write $n_{\cC}=c(M)N/210$. If $d$ is a positive integer coprime to $210$, the elements of $\cC$ that are divisible by $d$ are the integers in $[1,N]$ in $c(M)$ residue classes modulo $210d$, so
+\begin{equation}\label{eq:t2-crt}
+\Bigl|\,|\{x\in\cC:d\mid x\}|-\frac{n_{\cC}}d\Bigr|\ \le\ c(M)\ \le\ 48\qquad(\gcd(d,210)=1).
+\end{equation}
+A \emph{reduced class} is one of the sets $\cO'(A)=\cO_N(A)\setminus\cW_O$ and $\cE'(D)=\cE_N(D)\setminus\cW_E$. A reduced class $\cC'$ differs from its class $\cC$ only if the mask is $0$, and then by $W$ elements. By~\eqref{eq:t2-crt} with $d=1$, and since $n_{\cC}\ge N/210$, and $n_{\cC}=48N/210$ and $W\le N/(40\cdot57)$ if the mask is $0$,
+\begin{equation}\label{eq:t2-reduced}
+\frac{n_{\cC}}{1.003}\ \le\ |\cC'|\ \le\ |\cC|\ \le\ n_{\cC}+48 .
+\end{equation}
+
+Fix an order of the eight masks and cut $V$ in the diagonal order into the consecutive strips $V_{\mathrm{safe}}=V_{\diagup}[0,W)$ and $V_D$ $(D\in\cM)$ with $|V_D|=|\cE'(D)|$, as in Corollary~\ref{cor:flow-mod210}, and let $U_D=\Int(V_D)$. By~\eqref{eq:t2-reduced} we have $|V_D|\ge N/(210\cdot1.003)\ge N/211$, and Lemma~\ref{lem:diag-slices} gives $|V_D|-4m\le|U_D|\le|V_D|+m$. Since $4m\le4\sqrt N\le10^{-6}N$, we obtain
+\begin{equation}\label{eq:t2-sizes}
+|V_D|\ \ge\ \frac N{211},\qquad |U_D|\ \ge\ \frac N{220},\qquad |V_D|\ \le\ 1.001\,|U_D|\qquad(D\in\cM).
+\end{equation}
+For a bijection $\sigma_D\colon V_D\to\cE'(D)$ and $T\subseteq\cO_N$ we write $N_{\sigma_D}(T)$ for the set of all $u\in U_D$ for which some $y\in T$ is coprime to $\sigma_D(v)$ for all $v\in N_G(u)$. This makes sense because $N_G(u)\subseteq V_D$ for $u\in U_D$, and $N_{\sigma_D}(T)=N_\sigma(T)\cap U_D$ for every bijection $\sigma\colon V\to\cE_N$ that extends $\sigma_D$.
+
+\subsection{A truncated sieve}\label{sec:t2-sieve}
+
+For a finite set $Q$ of primes and for a positive integer $x$ let
+\[
+\Phi(Q)=\prod_{q\in Q}\Bigl(1-\frac1q\Bigr),\qquad Q(x)=\{q\ge11:q\text{ prime},\ q\mid x\},\qquad\Phi(x)=\Phi(Q(x)).
+\]
+We also fix the following numbers, which depend only on $N$:
+\[
+x_N=\tfrac{11}{10}\log N+2,\qquad s_N=\tfrac13\log x_N,\qquad\gamma_N=e^{-\frac{11}{10}s_N}=x_N^{-11/30},\qquad r_N=\tfl{3s_N}+2 .
+\]
+
+\begin{lemma}\label{lem:t2-small-primes}
+Let $Q$ be a finite set of primes $q\ge11$ with $\prod_{q\in Q}q\le N^4$. Then
+\[
+|Q|\le1.67\log N,\qquad\sum_{q\in Q}\frac1q\le s_N,\qquad\Phi(Q)\ge\gamma_N .
+\]
+This applies to $Q=Q(x)$ for every positive integer $x\le N^4$.
+\end{lemma}
+
+\begin{proof}
+First, $11^{|Q|}\le N^4$ gives $|Q|\le4\log N/\!\log11\le1.67\log N$. Every prime $q\ge5$ is congruent to $\pm1$ modulo $6$. Hence, if $q_1<q_2<\dots$ are the elements of $Q$, then $q_i$ is at least the $i$th term of the sequence $11,13,17,19,23,25,\dots$ of all integers $b\ge11$ with $b\equiv\pm1\pmod6$, and with $J=\tcl{|Q|/2}$
+\[
+\sum_{q\in Q}\frac1q\ \le\ \sum_{j=1}^{J}\Bigl(\frac1{6j+5}+\frac1{6j+7}\Bigr).
+\]
+The function $1/z$ is convex, so $\frac1b\le\frac16\int_{b-3}^{b+3}\frac{dz}z$ for $b>3$. Therefore
+\[
+\sum_{j=1}^{J}\Bigl(\frac1{6j+5}+\frac1{6j+7}\Bigr)\ \le\ \frac16\Bigl(\int_8^{6J+8}\frac{dz}z+\int_{10}^{6J+10}\frac{dz}z\Bigr)\ \le\ \frac13\log\frac{6J+10}8 .
+\]
+Since $6J+10\le3|Q|+13\le5.01\log N+13$ and $\frac18(5.01\log N+13)<\frac{11}{10}\log N+2=x_N$, the right-hand side is less than $\frac13\log x_N=s_N$. Finally, $-\log(1-z)\le z/(1-z)\le\frac{11}{10}z$ for $0\le z\le\frac1{11}$, so $\Phi(Q)\ge\exp(-\frac{11}{10}\sum_{q\in Q}1/q)\ge\gamma_N$. The last assertion holds because $\prod_{q\in Q(x)}q\le x$.
+\end{proof}
+
+The next lemma collects the numerical inequalities that are needed for the sieve.
+
+\begin{lemma}\label{lem:t2-numerics}
+For $N\ge10^{25}$ the following inequalities hold.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.4em, itemsep=5pt, topsep=5pt]
+\item $2^{1-2r_N}\le0.00741\,\gamma_N$.
+\item $\displaystyle96\,r_N\Bigl(\frac{1.67\,e\log N}{2r_N-1}\Bigr)^{2r_N-1}\le0.002\,\gamma_N\,\frac N{210}$.
+\item $\displaystyle\frac N{40\log N}\le0.01545\,\gamma_N\,\frac{48N}{210}$.
+\item $\displaystyle3\le0.001\,\gamma_N\,\frac N{211}$.
+\item $2r_N-1\le2\log x_N+3\le1.67\log N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $u=\log x_N$, so that $s_N=u/3$, $\gamma_N=e^{-11u/30}$ and $\log N=(e^u-2)/1.1$. Since $\log N\ge25\log10$, we have $u\ge u_0:=\log(27.5\log10+2)$, and $4.1793<u_0<4.1794$. By the definition of $r_N$,
+\begin{equation}\label{eq:t2-r}
+2u+2=6s_N+2<2r_N\le6s_N+4=2u+4 .
+\end{equation}
+We also note that $x_N\le1.14\log N$, because $0.04\log N\ge2$.
+
+(i) By~\eqref{eq:t2-r}, $2^{1-2r_N}<\frac12\,2^{-6s_N}=\frac12e^{-(6\log2)s_N}$. As $6\log2-\frac{11}{10}>3.058$ and $s_N\ge u_0/3>1.393$, we get $2^{1-2r_N}/\gamma_N\le\frac12e^{-3.058\cdot1.393}<0.0071$.
+
+(iii) and (iv). Since $x_N\le1.14\log N$ and $(\log N)^{19/30}\ge57^{19/30}>12$, we have $1/\gamma_N=x_N^{11/30}\le1.05\,(\log N)^{11/30}\le0.09\log N$. This gives~(iii), because $0.01545\cdot\frac{48}{210}\cdot40>0.14$, and~(iv), because $N/\!\log N\ge10^{23}$ and $0.09\cdot3\cdot211\cdot1000<10^5$.
+
+(v) The first inequality is contained in~\eqref{eq:t2-r}. Since $\log z\le z/e$ for all $z>0$, we have $u\le x_N/e\le0.42\log N$, and therefore $2u+3\le0.84\log N+3\le1.67\log N$.
+
+(ii) Let $t=2r_N-1$ and $a=1.67\,e\log N$. By~\eqref{eq:t2-r} and~(v), $2u+1<t\le2u+3\le a/e$. The function $z\mapsto(a/z)^z$ is increasing for $0<z\le a/e$; moreover $\log N<x_N/1.1$ and $2u+3\ge2u_0+3>11.35$. Hence
+\[
+\Bigl(\frac at\Bigr)^t\ \le\ \Bigl(\frac a{2u+3}\Bigr)^{2u+3}\ \le\ \Bigl(\frac{1.67\,e}{1.1\cdot11.35}\,x_N\Bigr)^{2u+3}\ \le\ \bigl(0.364\,e^u\bigr)^{2u+3}\ \le\ e^{(2u+3)(u-1.01)} .
+\]
+Since $96\,r_N=48(t+1)\le48(2u+4)$ and $48\cdot210\cdot500=5.04\cdot10^6$, inequality~(ii) follows from $F(u)\ge0$, where
+\[
+F(u)=\frac{e^u-2}{1.1}-(2u+3)(u-1.01)-\log(2u+4)-\frac{11}{30}u-\log(5.04\cdot10^6) .
+\]
+We have $F'(u)=e^u/1.1-4u-\frac{11}{30}-0.98-1/(u+2)$ and $F''(u)=e^u/1.1-4+(u+2)^{-2}$. For $u\ge4$ this gives $F''(u)>0$ and $F'(u)\ge F'(4)>49-18>0$, so $F$ is increasing on $[4,\infty)$. Finally, $(e^{u_0}-2)/1.1=25\log10>57.56$ and $u_0<4.1794$ give
+\[
+F(u_0)\ >\ 57.56-36.01-2.515-1.533-15.433\ >\ 2 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Truncated sieve]\label{lem:t2-sieve}
+Let $Q$ be a finite set of primes $q\ge11$ with $\prod_{q\in Q}q\le N^4$, and let $\cC'$ be a reduced class. Then
+\[
+\bigl|\{y\in\cC':q\nmid y\text{ for all }q\in Q\}\bigr|\ \ge\ 0.975\,\Phi(Q)\,|\cC'| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cC$ be the class of $\cC'$. Put $t=2r_N-1$, let $\cF$ be the family of all subsets $S\subseteq Q$ with $|S|\le t$, and write $d_S=\prod_{q\in S}q$. For an integer $y$ let $\nu(y)$ be the number of $q\in Q$ that divide $y$. Then
+\[
+\sum_{S\in\cF}(-1)^{|S|}\,\mathbf 1_{d_S\mid y}=\sum_{j=0}^{t}(-1)^j\binom{\nu(y)}j=\begin{cases}1&\text{if }\nu(y)=0,\\ (-1)^t\binom{\nu(y)-1}{t}\le0&\text{if }\nu(y)\ge1,\end{cases}
+\]
+because $t$ is odd. Summing over $y\in\cC$ and using~\eqref{eq:t2-crt} we obtain
+\begin{equation}\label{eq:t2-bonferroni}
+\bigl|\{y\in\cC:\nu(y)=0\}\bigr|\ \ge\ \sum_{S\in\cF}(-1)^{|S|}\,\bigl|\{y\in\cC:d_S\mid y\}\bigr|\ \ge\ n_{\cC}\sum_{S\in\cF}\frac{(-1)^{|S|}}{d_S}-48\,|\cF| .
+\end{equation}
+We estimate the two terms on the right, using Lemma~\ref{lem:t2-small-primes}.
+
+For the first term, note that
+\[
+\sum_{S\subseteq Q}\frac{(-1)^{|S|}}{d_S}=\Phi(Q)\qquad\text{and}\qquad\sum_{S\subseteq Q,\,|S|=j}\frac1{d_S}\ \le\ \frac1{j!}\Bigl(\sum_{q\in Q}\frac1q\Bigr)^j\ \le\ \frac{s_N^j}{j!}\quad(j\ge0).
+\]
+For $j>t$ we have $j\ge2r_N>6s_N$, hence $j!\ge(j/e)^j\ge(2s_N)^j$ and $s_N^j/j!\le2^{-j}$. By Lemma~\ref{lem:t2-numerics}(i),
+\[
+\sum_{S\in\cF}\frac{(-1)^{|S|}}{d_S}\ \ge\ \Phi(Q)-\sum_{j\ge2r_N}2^{-j}\ =\ \Phi(Q)-2^{1-2r_N}\ \ge\ (1-0.00741)\,\Phi(Q) .
+\]
+
+For the second term, let $a'=1.67\log N\ge|Q|$. Then $|\cF|=\sum_{j=0}^t\binom{|Q|}j\le\sum_{j=0}^t(a')^j/j!$. The terms of the last sum do not decrease as $j$ increases, because $t\le a'$ by Lemma~\ref{lem:t2-numerics}(v); so $|\cF|\le(t+1)(a')^t/t!\le(t+1)(ea'/t)^t$. As $48(t+1)=96\,r_N$, Lemma~\ref{lem:t2-numerics}(ii) gives $48\,|\cF|\le0.002\,\gamma_N\,N/210\le0.002\,\Phi(Q)\,n_{\cC}$.
+
+Thus the left-hand side of~\eqref{eq:t2-bonferroni} is at least $(1-0.00741-0.002)\,\Phi(Q)\,n_{\cC}$. If $\cC'\ne\cC$, then $n_{\cC}=48N/210$ and $|\cC\setminus\cC'|=W\le N/(40\log N)\le0.01545\,\Phi(Q)\,n_{\cC}$ by Lemma~\ref{lem:t2-numerics}(iii). In all cases
+\[
+\bigl|\{y\in\cC':\nu(y)=0\}\bigr|\ \ge\ 0.97514\,\Phi(Q)\,n_{\cC}\ \ge\ 0.975\,\Phi(Q)\,(n_{\cC}+48)\ \ge\ 0.975\,\Phi(Q)\,|\cC'| ,
+\]
+where the second inequality holds because $0.00014\,n_{\cC}\ge0.00014\,N/210>0.975\cdot48$, and the third by~\eqref{eq:t2-reduced}.
+\end{proof}
+
+\subsection{A sixteenth moment}\label{sec:t2-moment}
+
+For a positive integer $x$ let
+\[
+h(x)=\Phi(x)^{-16}=\prod_{q\in Q(x)}\bigl(1+g(q)\bigr),\qquad\text{where}\quad g(q)=\Bigl(1-\frac1q\Bigr)^{-16}-1>0 .
+\]
+
+\begin{lemma}[Sixteenth moment]\label{lem:t2-moment}
+For every reduced class $\cC'$ we have $\sum_{x\in\cC'}h(x)\le2.52\,|\cC'|$.
+\end{lemma}
+
+\begin{proof}
+We first show that
+\begin{equation}\label{eq:t2-euler}
+\prod_{q\ge11}\Bigl(1+\frac{g(q)}q\Bigr)\le2.5\qquad\text{and}\qquad\prod_{q\ge11}\Bigl(1+\frac{g(q)}{\sqrt q}\Bigr)\le10^3 ,
+\end{equation}
+where the products are over all primes $q\ge11$. For $q\ge101$, Bernoulli's inequality gives $(1-1/q)^{16}\ge1-16/q\ge\frac{85}{101}$, hence $g(q)\le\frac{16}q\cdot\frac{101}{85}\le\frac{20}q$. Every prime $q\ge101$ is odd, and for odd $j\ge101$ we have $j^{-2}\le\frac12\bigl(\frac1{j-2}-\frac1j\bigr)$ and $j^{-3/2}\le\frac12\int_{j-2}^jz^{-3/2}\,dz$. Therefore
+\[
+\sum_{q\ge101}\frac{g(q)}q\le20\sum_{\substack{j\ge101\\ j\text{ odd}}}\frac1{j^2}\le\frac{10}{99},\qquad
+\sum_{q\ge101}\frac{g(q)}{\sqrt q}\le20\sum_{\substack{j\ge101\\ j\text{ odd}}}\frac1{j^{3/2}}\le\frac{20}{\sqrt{99}}<2.02 .
+\]
+For the $21$ primes $q$ with $11\le q\le97$, the numbers $g(q)$ are rational, and a computation in exact rational arithmetic, which is repeated by the program \file{check_large.py} of Section~\ref{sec:lean-python}, gives
+\[
+\prod_{11\le q\le97}\Bigl(1+\frac{g(q)}q\Bigr)=2.2298\ldots<2.23,\qquad\prod_{11\le q\le97}\Bigl(1+\frac{g(q)}{\tfl{\sqrt q}}\Bigr)=24.035\ldots<26 .
+\]
+In the second product we have replaced $\sqrt q$ by the smaller number $\tfl{\sqrt q}$, so that all factors are rational; this can only increase the product. Since $1+z\le e^z$, the two products in~\eqref{eq:t2-euler} are at most $2.23\,e^{10/99}<2.47$ and $26\,e^{2.02}<200$.
+
+Now let $\cC$ be the class of $\cC'$. Let $\cD$ be the set of all squarefree positive integers all of whose prime factors are at least $11$, and put $g(d)=\prod_{q\mid d}g(q)$ for $d\in\cD$. Expanding the product that defines $h$ gives $h(x)=\sum_{d\in\cD,\,d\mid x}g(d)$. By~\eqref{eq:t2-crt}, and since $48\le48\sqrt{N/d}$ for $d\le N$,
+\[
+\sum_{x\in\cC}h(x)=\sum_{d\in\cD,\,d\le N}g(d)\,\bigl|\{x\in\cC:d\mid x\}\bigr|\ \le\ n_{\cC}\sum_{d\in\cD}\frac{g(d)}d+48\sqrt N\sum_{d\in\cD}\frac{g(d)}{\sqrt d} .
+\]
+The two sums over $\cD$ are the products in~\eqref{eq:t2-euler}. Since $48\cdot10^3\sqrt N\le0.01\,N/210\le0.01\,n_{\cC}$, we obtain $\sum_{x\in\cC}h(x)\le2.51\,n_{\cC}$, and by~\eqref{eq:t2-reduced}, $\sum_{x\in\cC'}h(x)\le2.51\cdot1.003\,|\cC'|\le2.52\,|\cC'|$.
+\end{proof}
+
+\subsection{Dense sets}\label{sec:t2-dense}
+
+\begin{lemma}[Dense sets]\label{lem:t2-dense}
+Let $A\perp D$, let $\sigma_D\colon V_D\to\cE'(D)$ be an arbitrary bijection, and let $T\subseteq\cO'(A)$ with $\alpha=|T|/|\cO'(A)|\ge\frac12$. Then $|N_{\sigma_D}(T)|\ge\alpha\,|U_D|$.
+\end{lemma}
+
+\begin{proof}
+Let $R=U_D\setminus N_{\sigma_D}(T)$. If $R=\emptyset$, there is nothing to prove; so let $u\in R$. Put $Q_u=\bigcup_{v\in N_G(u)}Q(\sigma_D(v))$. The product of the elements of $Q_u$ divides $\prod_{v\in N_G(u)}\sigma_D(v)\le N^4$. If $y\in\cO'(A)$ is not divisible by any $q\in Q_u$, then $y$ is coprime to $\sigma_D(v)$ for all $v\in N_G(u)$, because $y$ is odd and $A\perp D$; hence $y\notin T$, since $u\notin N_{\sigma_D}(T)$. By Lemma~\ref{lem:t2-sieve},
+\[
+(1-\alpha)\,|\cO'(A)|\ \ge\ 0.975\,\Phi(Q_u)\,|\cO'(A)|\ \ge\ 0.975\prod_{v\in N_G(u)}\Phi(\sigma_D(v))\cdot|\cO'(A)| .
+\]
+In particular $\alpha<1$, and $\prod_{v\in N_G(u)}\Phi(\sigma_D(v))^{-4}\ge\bigl(0.975/(1-\alpha)\bigr)^4$. By the inequality of the arithmetic and geometric means, applied to the at most four numbers $\Phi(\sigma_D(v))^{-16}=h(\sigma_D(v))\ge1$ and, if $u$ has fewer than four neighbors, to additional numbers equal to $1$,
+\[
+\Bigl(\frac{0.975}{1-\alpha}\Bigr)^4\ \le\ 1+\frac14\sum_{v\in N_G(u)}\bigl(h(\sigma_D(v))-1\bigr)\qquad(u\in R).
+\]
+The right-hand side is at least $1$ for every $u\in U_D$. We sum over $u\in U_D$ and use that every $v\in V_D$ has at most four neighbors, that $\sigma_D$ is a bijection onto $\cE'(D)$, Lemma~\ref{lem:t2-moment}, and~\eqref{eq:t2-sizes}:
+\[
+|R|\Bigl(\frac{0.975}{1-\alpha}\Bigr)^4\ \le\ |U_D|+\sum_{e\in\cE'(D)}\bigl(h(e)-1\bigr)\ \le\ |U_D|+1.52\,|V_D|\ \le\ 2.53\,|U_D| .
+\]
+Since $(1-\alpha)^3\le\frac18$ and $2.53<8\cdot0.975^4$, this yields $|R|\le(1-\alpha)|U_D|$, that is, $|N_{\sigma_D}(T)|\ge\alpha|U_D|$.
+\end{proof}
+
+\subsection{Random bijections}\label{sec:t2-random}
+
+Fix a mask $D$ and let $\boldsymbol\sigma$ be a bijection $V_D\to\cE'(D)$ chosen uniformly at random. For an odd integer $y$ whose mask is compatible with $D$ let
+\[
+Z(y,\boldsymbol\sigma)=\bigl|N_{\boldsymbol\sigma}(\{y\})\bigr|=\bigl|\{u\in U_D:\gcd(y,\boldsymbol\sigma(v))=1\text{ for all }v\in N_G(u)\}\bigr|
+\]
+and $\bar Z(y)=\E\,Z(y,\boldsymbol\sigma)$. We write $(a)_b=a(a-1)\cdots(a-b+1)$.
+
+\begin{lemma}[Mean and variance]\label{lem:t2-random}
+Let $A\perp D$ and $y\in\cO'(A)$. Then
+\[
+\bar Z(y)\ \ge\ 0.974^4\,\Phi(y)^4\,|U_D|\qquad\text{and}\qquad\Var Z(y,\boldsymbol\sigma)\ \le\ 16\,\bar Z(y) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cE^{*}=\{e\in\cE'(D):\gcd(y,e)=1\}$, and put $K=|V_D|=|\cE'(D)|$ and $K^{*}=|\cE^{*}|$. An element of $\cE'(D)$ that is not divisible by any prime of $Q(y)$ is coprime to $y$, so Lemma~\ref{lem:t2-sieve} gives $K^{*}\ge0.975\,\Phi(y)K$. By Lemma~\ref{lem:t2-small-primes}, \eqref{eq:t2-sizes} and Lemma~\ref{lem:t2-numerics}(iv), $0.001\,\Phi(y)K\ge0.001\,\gamma_NN/211\ge3$, so that $K^{*}-3\ge0.974\,\Phi(y)K$.
+
+For $u\in U_D$ let $I_u$ be the indicator of the event that $\boldsymbol\sigma(v)\in\cE^{*}$ for all $v\in N_G(u)$, so that $Z(y,\boldsymbol\sigma)=\sum_{u\in U_D}I_u$. If $u$ has $b\le4$ neighbors, then
+\[
+\E\,I_u=\frac{(K^{*})_b}{(K)_b}\ \ge\ \frac{(K^{*})_4}{(K)_4}\ \ge\ \Bigl(\frac{K^{*}-3}K\Bigr)^4\ \ge\ 0.974^4\,\Phi(y)^4 ,
+\]
+and the first assertion follows by summing over $u$.
+
+For the variance, let $u_1,u_2\in U_D$ have $b_1$ and $b_2$ neighbors. If $N_G(u_1)\cap N_G(u_2)=\emptyset$, then
+\[
+\E\,I_{u_1}I_{u_2}=\frac{(K^{*})_{b_1+b_2}}{(K)_{b_1+b_2}}=\frac{(K^{*})_{b_1}}{(K)_{b_1}}\prod_{j=0}^{b_2-1}\frac{K^{*}-b_1-j}{K-b_1-j}\ \le\ \frac{(K^{*})_{b_1}}{(K)_{b_1}}\cdot\frac{(K^{*})_{b_2}}{(K)_{b_2}}=\E\,I_{u_1}\,\E\,I_{u_2} ,
+\]
+because $K^{*}\le K$; so the covariance of $I_{u_1}$ and $I_{u_2}$ is at most $0$. If the two neighborhoods intersect, the covariance is at most $\E\,I_{u_1}I_{u_2}\le\E\,I_{u_1}$, and by~\eqref{eq:two-hop} this happens for at most $16$ vertices $u_2$ for each $u_1$. Hence $\Var Z(y,\boldsymbol\sigma)\le16\sum_{u_1\in U_D}\E\,I_{u_1}=16\,\bar Z(y)$.
+\end{proof}
+
+\begin{lemma}[Existence of a good bijection]\label{lem:t2-exists}
+For every mask $D$ there is a bijection ${\sigma_D\colon V_D\to\cE'(D)}$ such that for all $A\perp D$ and all $T\subseteq\cO'(A)$
+\begin{equation}\label{eq:t2-goal}
+|N_{\sigma_D}(T)|\ \ge\ \Bigl(\frac{|T|}{|\cO'(A)|}-\varepsilon\Bigr)|U_D| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall that $\varepsilon=W/N$, so $\frac1{45\log N}\le\varepsilon<1$ by Lemma~\ref{lem:t2-reserves}. Let $J\ge0$ be the largest integer with $\varepsilon<(\frac9{10})^J$, and let
+\[
+\cL=\bigl\{\tfrac12\varepsilon\bigr\}\cup\bigl\{\tfrac12(\tfrac9{10})^j:0\le j\le J\bigr\}.
+\]
+Since $(\frac{100}{81})^J=(\frac9{10})^{-2J}<\varepsilon^{-2}$,
+\begin{equation}\label{eq:t2-net}
+\sum_{t\in\cL}\frac1{t^2}=\frac4{\varepsilon^2}+4\sum_{j=0}^J\Bigl(\frac{100}{81}\Bigr)^j\ \le\ \frac4{\varepsilon^2}+4\cdot\frac{100}{19}\Bigl(\frac{100}{81}\Bigr)^J\ \le\ \frac{26}{\varepsilon^2} .
+\end{equation}
+For $A\perp D$, $t\in\cL$ and a bijection $\sigma_D$, call $y\in\cO'(A)$ \emph{$t$-bad} for $\sigma_D$ if $\bar Z(y)\ge\frac{10}9t|U_D|$ and $Z(y,\sigma_D)<\frac9{10}\bar Z(y)$. Let $\cB(A,t)$ be the set of all bijections $\sigma_D$ for which more than $\frac t{100}|\cO'(A)|$ elements of $\cO'(A)$ are $t$-bad.
+
+\smallskip\noindent\emph{Step 1: some bijection lies in no set $\cB(A,t)$.} Let $y\in\cO'(A)$ with $\bar Z(y)\ge\frac{10}9t|U_D|$. By Chebyshev's inequality and Lemma~\ref{lem:t2-random}, the probability that $y$ is $t$-bad for the random bijection $\boldsymbol\sigma$ is at most
+\[
+\frac{\Var Z(y,\boldsymbol\sigma)}{(\bar Z(y)/10)^2}\ \le\ \frac{1600}{\bar Z(y)}\ \le\ \frac{1440}{t\,|U_D|} .
+\]
+So the expected number of $t$-bad elements of $\cO'(A)$ is at most $1440\,|\cO'(A)|/(t|U_D|)$, and by Markov's inequality $\Prob(\boldsymbol\sigma\in\cB(A,t))\le144{,}000/(t^2|U_D|)$. There are at most eight masks $A$, so by~\eqref{eq:t2-net} and~\eqref{eq:t2-sizes} the probability that $\boldsymbol\sigma$ lies in some $\cB(A,t)$ is at most
+\[
+8\cdot\frac{144{,}000}{|U_D|}\cdot\frac{26}{\varepsilon^2}\ \le\ \frac{3\cdot10^7\cdot220\cdot(45\log N)^2}N\ <\ \frac{10^{15}\,N^{1/4}}N\ <\ 1 ,
+\]
+where we used $(\log N)^2\le64N^{1/4}$, which is the square of the inequality at the beginning of the proof of Lemma~\ref{lem:t2-reserves}, and $N^{3/4}>10^{15}$. Fix a bijection $\sigma_D$ that lies in no $\cB(A,t)$.
+
+\smallskip\noindent\emph{Step 2: $\sigma_D$ satisfies~\eqref{eq:t2-goal}.} Let $A\perp D$, $T\subseteq\cO'(A)$ and $\alpha=|T|/|\cO'(A)|$. If $\alpha\le\varepsilon$ there is nothing to prove, and if $\alpha\ge\frac12$ the claim follows from Lemma~\ref{lem:t2-dense}. Let $\varepsilon<\alpha<\frac12$. We choose $t\in\cL$ with
+\begin{equation}\label{eq:t2-choice}
+\alpha-\varepsilon\le t\qquad\text{and}\qquad\alpha>\tfrac45t .
+\end{equation}
+If $\alpha-\varepsilon\le\frac12\varepsilon$, take $t=\frac12\varepsilon$; then $\alpha>\varepsilon=2t$. Otherwise let $j\in\{0,\dots,J\}$ be the largest index with $\alpha-\varepsilon\le\frac12(\frac9{10})^j$ and take $t=\frac12(\frac9{10})^j$. Then $\frac9{10}t<\alpha-\varepsilon$: for $j<J$ this holds by the maximality of $j$, and for $j=J$ because $\frac9{10}t=\frac12(\frac9{10})^{J+1}\le\frac12\varepsilon$ by the maximality of $J$. In both cases~\eqref{eq:t2-choice} holds.
+
+Suppose that~\eqref{eq:t2-goal} fails, so that $|N_{\sigma_D}(T)|<(\alpha-\varepsilon)|U_D|\le t|U_D|$. Let $T_{\mathrm{hi}}$ be the set of all ${y\in T}$ with $\bar Z(y)\ge\frac{10}9t|U_D|$, and let $T_{\mathrm{lo}}=T\setminus T_{\mathrm{hi}}$. Every $y\in T_{\mathrm{hi}}$ satisfies $Z(y,\sigma_D)\le|N_{\sigma_D}(T)|<t|U_D|\le\frac9{10}\bar Z(y)$, so it is $t$-bad for $\sigma_D$; as $\sigma_D\notin\cB(A,t)$, we get $|T_{\mathrm{hi}}|\le\frac t{100}|\cO'(A)|$. Every $y\in T_{\mathrm{lo}}$ satisfies $0.974^4\,\Phi(y)^4<\frac{10}9t$ by Lemma~\ref{lem:t2-random}, that is, $h(y)=\Phi(y)^{-16}>0.974^{16}(\frac9{10})^4t^{-4}$. By Lemma~\ref{lem:t2-moment} and $t\le\frac12$,
+\[
+|T_{\mathrm{lo}}|\ \le\ \frac{2.52\,(10/9)^4\,t^4}{0.974^{16}}\,|\cO'(A)|\ \le\ \frac{2.52\,(10/9)^4}{8\cdot0.974^{16}}\,t\,|\cO'(A)|\ <\ 0.74\,t\,|\cO'(A)| .
+\]
+Thus $|T|=|T_{\mathrm{lo}}|+|T_{\mathrm{hi}}|<\frac34t\,|\cO'(A)|<\alpha|\cO'(A)|=|T|$ by~\eqref{eq:t2-choice}, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:asymptotic} and~\ref{thm:main}}\label{sec:t2-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotic}]
+By Lemma~\ref{lem:t2-reserves}, the integer $W$ and the sets $\cW_O$, $\cW_E$ chosen in Section~\ref{sec:t2-reserves} satisfy the hypotheses of Corollary~\ref{cor:flow-mod210}. Let $\sigma\colon V\to\cE_N$ be the bijection that maps $V_{\mathrm{safe}}$ onto $\cW_E$ in an arbitrary way and agrees on each strip $V_D$ with the bijection $\sigma_D$ of Lemma~\ref{lem:t2-exists}. Since $N_\sigma(T)\cap U_D=N_{\sigma_D}(T)$, the inequality~\eqref{eq:general-strip-hall} holds with $\varepsilon(A,D)=W/N$ for all $A\perp D$ and all $T_A\subseteq\cO'(A)$, and Corollary~\ref{cor:flow-mod210} shows that $\grid mn$ has a prime labeling.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The map $(i,j)\mapsto(j,i)$ is an isomorphism between $\grid mn$ and $\grid nm$, so we may assume $m\le n$. For $m=1$ the labeling $f(0,j)=j+1$ is prime, because consecutive integers are coprime. For $m=2$ the claim is Theorem~\ref{thm:ladders}. For $3\le m\le n$ it follows from Theorem~\ref{thm:small} if $mn<25{,}000$, from Theorem~\ref{thm:intermediate} if $25{,}000\le mn\le2^{84}$, and from Theorem~\ref{thm:asymptotic} if $mn\ge10^{25}$. These cases cover all pairs, since $10^{25}<2^{84}$.
+\end{proof}
+
+\begin{remark}\label{rem:t2-threshold}
+Most steps of the proof of Theorem~\ref{thm:asymptotic} use much less than the hypothesis $N\ge10^{25}$, but Lemma~\ref{lem:t2-numerics} leaves little room: for $N=10^{23}$ the bound $\frac12e^{-(6\log2-11/10)s_N}$ on which the proof of~(i) rests is larger than $0.00741$, and inequality~(ii), which bounds the number of terms of the truncated sieve, is false. A substantially smaller threshold would therefore require other constants in Lemmas~\ref{lem:t2-sieve} and~\ref{lem:t2-moment}. Since Theorem~\ref{thm:intermediate} covers all $N$ with $25{,}000\le N\le2^{84}$, and $2^{84}>10^{25}$, there was no reason to look for them.
+\end{remark}

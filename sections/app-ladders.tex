@@ -1,0 +1,50 @@
+\section{The transition blocks of Section~\ref{sec:ladders}}\label{app:ladders}
+% One more line on this page, so that the first table stays with the text.
+\enlargethispage{\baselineskip}
+
+This appendix lists the instances of Lemma~\ref{lem:offsets} that are used in the proof of Lemma~\ref{lem:blocks}. Throughout, $c$ is the center of the block: $c=210s-105$ in Table~\ref{tab:adjA} and $c=210s$ in Table~\ref{tab:adjB}; in both cases $105\mid c$.
+
+\smallskip\noindent\emph{Pairs.} Besides dominoes, which consist of consecutive integers, the following pairs $(c+a,c+b)$ occur in the blocks:
+\begin{itemize}[leftmargin=2em]
+\item in $\mathcal S_A$: \tableinput{generated/gen-ladder-vertA};
+\item in $\mathcal S_B$: \tableinput{generated/gen-ladder-vertB}.
+\end{itemize}
+In each of them $a-b$ is odd, $|a-b|\le11$, and no prime $p\le7$ divides both $a$ and $b$. The pairs marked $\dagger$ have $|a-b|=11$; they occur only in rows A8, A9, B7 and B8, where $11\nmid c$. By Lemma~\ref{lem:offsets} the two entries of every pair are coprime.
+
+\smallskip\noindent\emph{Consecutive pairs.} Tables~\ref{tab:adjA} and~\ref{tab:adjB} list all consecutive pairs $(c+a,c+b)\to(c+a',c+b')$ that occur in the blocks (chains and the pair $(1,2)$ excepted), including the regular domino before and after the block as described in Lemma~\ref{lem:blocks}(b),(c). The second column gives the two sets of offsets $\{a,b'\}$ and $\{b,a'\}$ to which Lemma~\ref{lem:offsets} is applied; in every case the difference is odd and at most $11$, and no prime $p\le7$ divides both offsets. A difference of $11$, marked $\dagger$, occurs in four entries of the tables:
+\begin{itemize}[leftmargin=2em]
+\item $\{0,11\}$ in row A7 and $\{0,-11\}$ in rows B4 and B6, where $11\nmid c$;
+\item $\{-5,6\}$ in row A9, where $11\mid c-1$ and hence $c-5\equiv7\pmod{11}$;
+\item $\{5,-6\}$ in row B8, where $11\mid c+1$ and hence $c+5\equiv4\pmod{11}$.
+\end{itemize}
+So Lemma~\ref{lem:offsets} applies to every entry of the two tables. The tables and the two lists of pairs are produced by the script \file{checkers/check_ladders.py} of the ancillary files, which also verifies the conditions stated in this appendix, including the three congruences.
+
+\begin{table}[H]
+\centering
+\caption{Consecutive pairs in and around $\mathcal S_A(N,s)$, $c=210s-105$.}
+\label{tab:adjA}
+\renewcommand{\arraystretch}{1.08}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Consecutive pairs & Offsets to compare & Rows\\
+\midrule
+\tableinput{generated/gen-ladder-adjA}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Consecutive pairs in and around $\mathcal S_B(N,s)$, $c=210s$.}
+\label{tab:adjB}
+\renewcommand{\arraystretch}{1.08}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Consecutive pairs & Offsets to compare & Rows\\
+\midrule
+\tableinput{generated/gen-ladder-adjB}
+\bottomrule
+\end{tabular}
+\end{table}

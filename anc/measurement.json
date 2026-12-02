@@ -1,0 +1,56 @@
+{
+  "comment": "Measured runs of the verifications in this bundle. tools/artifact_facts.py turns the entries 'lean' and 'python' into the figures quoted in Section 7 of the paper. Times are wall-clock seconds; memory is the maximum resident set size reported by /usr/bin/time -l, in bytes.",
+  "lean": {
+    "date": "2026-12-01",
+    "machine": "Apple M3, 8 cores, 16 GB of memory, macOS 27.0.1",
+    "processor_tex": "Apple~M3",
+    "machine_memory_gb": 16,
+    "command": "lake build",
+    "conditions": "in lean/, default targets (statement, proof, Check), Mathlib and its dependencies already compiled, no build products of this project present",
+    "exit_status": 0,
+    "wall_clock_seconds": 310.7,
+    "cpu_user_seconds": 331.09,
+    "statement_file_seconds": 36,
+    "proof_file_seconds": 238,
+    "check_file_seconds": 32,
+    "max_rss_bytes": 5186420736,
+    "axioms_line": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "proof_sha256": "79d43f25b719d81630d0de948ff2f70ab5f3fa2c023c81d1cc69e9f8eb4aeb94",
+    "statement_sha256": "5bec17a0cf1547e3cb128e7e7fbd9d7fd0232a2d220414fd1c32a51229652e03"
+  },
+  "lean_other_runs": [
+    {
+      "date": "2026-12-01",
+      "command": "lake env lean GridPrimeLabeling.lean, followed by the statement guard and #print axioms (4 threads)",
+      "wall_clock_seconds": 203.48,
+      "max_rss_bytes": 5526093824
+    },
+    {
+      "date": "2026-12-01",
+      "command": "lake build GridPrimeLabeling",
+      "wall_clock_seconds": 280.69,
+      "statement_file_seconds": 60,
+      "proof_file_seconds": 217,
+      "max_rss_bytes": 4720328704
+    },
+    {
+      "date": "2026-12-01",
+      "command": "lake build Check   (proof already built)",
+      "wall_clock_seconds": 29.62,
+      "check_file_seconds": 23,
+      "max_rss_bytes": 5649088512
+    }
+  ],
+  "python": {
+    "date": "2026-12-01",
+    "machine": "Apple M3, 8 cores, 16 GB of memory, macOS 27.0.1",
+    "interpreter": "Python 3.15.2",
+    "seconds": {
+      "check_ladders.py": 6.13,
+      "check_small.py": 25.54,
+      "check_intermediate.py": 0.04,
+      "check_large.py": 1.11
+    },
+    "total_seconds": 32.82
+  }
+}

@@ -1,0 +1,277 @@
+\section{Ladders}\label{sec:ladders}
+
+In this section $m=2$. That all ladders $\grid 2n$ are prime was conjectured by Varkey and by Vilfred, Somasundaram and Nicholas (see~\cite{GallianDS6,GhorbaniKamali2016}). A proof was published by Dean~\cite{Dean2017}, but Curran and Ollis~\cite{CurranOllis2023} found that the construction fails for certain $n$, for example for $n=87$; a different proof is contained in an unpublished preprint of Ghorbani and Kamali~\cite{GhorbaniKamali2016}. We give a self-contained proof by an explicit construction, which is also the one that has been formalized (Section~\ref{sec:lean}). The notation of this section is local: $c$, $s$, $k$ and $N=2n$ have the meanings introduced below.
+
+\subsection{Cross lists}
+
+\begin{definition}\label{def:cross-list}
+Two pairs of positive integers $(a,b)$ and $(a',b')$ \emph{cross} if $\gcd(a,b')=\gcd(b,a')=1$; this relation is symmetric. A list $[(a_0,b_0),\dots,(a_{n-1},b_{n-1})]$ of pairs is a \emph{valid cross list of length $n$} if
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+\item every element of $\{1,\dots,2n\}$ occurs exactly once among $a_0,b_0,\dots,a_{n-1},b_{n-1}$;
+\item $\gcd(a_j,b_j)=1$ for $0\le j<n$;
+\item $(a_j,b_j)$ and $(a_{j+1},b_{j+1})$ cross for $0\le j<n-1$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:cross-to-ladder}
+If there is a valid cross list of length $n$, then $\grid 2n$ has a prime labeling.
+\end{lemma}
+
+\begin{proof}
+Put $f(i,j)=a_j$ if $i+j$ is even and $f(i,j)=b_j$ if $i+j$ is odd $(i\in\{0,1\},\ 0\le j<n)$. Column $j$ receives the labels $a_j$ and $b_j$, so $f$ is a bijection onto $\{1,\dots,2n\}$ by~(i), and the two labels in a column are coprime by~(ii). The vertices $(i,j)$ and $(i,j+1)$ carry $a_j$ and $b_{j+1}$, or $b_j$ and $a_{j+1}$, which are coprime by~(iii).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.92cm, every node/.style={font=\small}]
+  \foreach \j/\t/\b in {0/1/2, 1/20/19, 2/17/18, 3/12/11, 4/5/6, 5/8/7, 6/3/4, 7/10/9, 8/13/14, 9/16/15} {
+    \node[draw, circle, inner sep=0pt, minimum size=0.62cm] (t\j) at (\j,1) {$\t$};
+    \node[draw, circle, inner sep=0pt, minimum size=0.62cm] (b\j) at (\j,0) {$\b$};
+    \draw (t\j) -- (b\j);
+  }
+  \foreach \j [evaluate=\j as \jj using int(\j+1)] in {0,...,8} {
+    \draw (t\j) -- (t\jj);
+    \draw (b\j) -- (b\jj);
+  }
+\end{tikzpicture}
+\caption{The prime labeling of $\grid{2}{10}$ obtained from the cross list $L(10)$ of Section~\ref{sec:ladder-construction} by Lemma~\ref{lem:cross-to-ladder}: column $j$ carries the $j$th pair of the list, with its two entries exchanged in every second column.}
+\label{fig:ladder10}
+\end{figure}
+
+\subsection{The construction}\label{sec:ladder-construction}
+
+Every pair $(a,b)$ that occurs below has $a$ odd and $b$ even. For $k\ge1$ we call
+\[
+\alpha_k=(6k-5,\,6k-4),\qquad \beta_k=(6k-3,\,6k-2),\qquad \gamma_k=(6k-1,\,6k)
+\]
+the \emph{dominoes}; every positive integer lies in exactly one domino. The idea is to list the dominoes $\beta_k$ in increasing order and the dominoes $\gamma_k$ in decreasing order, to join the two lists at their small ends, and to insert each $\alpha_k$ into one of the two lists at a place where it fits. Consecutive dominoes $\beta_k,\beta_{k+1}$ (or $\gamma_{k+1},\gamma_k$) fail to cross only because of the primes $5$ and $7$, so the pattern has period $35$ in $k$, that is, period $210$ in the labels. Near the odd multiples of $105$ in the first list and near the multiples of $210$ in the second list no insertion of dominoes works, and up to four dominoes are re-paired there. The new pairs have differences up to $11$, so the prime $11$ enters: if such a multiple of $105$ is divisible by $11$, two labels next to it are taken out and placed, as a pair of a \emph{chain}, in another place.
+
+\smallskip\noindent\emph{The sets $\mathsf W$ and $\mathsf J$.} Let
+\begin{align*}
+\mathsf W&=\{k\ge1: k\bmod 35\in\{25,27\}\},\\
+\mathsf J&=\{k\ge1: k\bmod35\in\{2,4,7,9,11,12,14,17,19,22,24,29,32,34\}\}.
+\end{align*}
+Thus $\mathsf W\cap\mathsf J=\emptyset$, and $\mathsf W$ contains no two consecutive integers. These sets arise as follows (see Lemma~\ref{lem:seams} below). The dominoes $\beta_k,\beta_{k+1}$ fail to cross exactly when $k\equiv4\pmod7$ or $k\equiv2\pmod5$; the dominoes $\gamma_{k+1},\gamma_k$ fail to cross exactly when $5\mid k$ or $k\equiv6\pmod7$; and $\gamma_{k+1},\alpha_{k+1}$ fail to cross exactly when $k\equiv4\pmod5$. The set $\mathsf W$ consists of the $k$ for which neither $\beta_k,\beta_{k+1}$ nor $\gamma_{k+1},\gamma_k$ cross, and $\mathsf J$ consists of the $k\notin\mathsf W$ with $k\not\equiv18\pmod{35}$ for which $\beta_k,\beta_{k+1}$ or $\gamma_{k+1},\alpha_{k+1}$ do not cross.
+
+\smallskip\noindent\emph{Chains.} Let $N$ be an even positive integer and let $c$ be a positive integer with $11\nmid c$. Put
+\[
+\mathcal A(N,c)=\bigl[(11^tc,\,11^tc-1)\bigr]_{t\ge1,\ 11^tc<N},\qquad
+\mathcal B(N,c)=\bigl[(11^tc+1,\,11^tc)\bigr]_{t\ge1,\ 11^tc<N},
+\]
+listed in order of increasing $t$; $\mathcal A$ will be used for odd $c$ and $\mathcal B$ for even $c$. We write $\mathcal A^{\mathrm{rev}}$ and $\mathcal B^{\mathrm{rev}}$ for the reversed lists.
+
+\smallskip\noindent\emph{Transition blocks.} For $s\ge1$ and even $N$, the lists $\mathcal S_A(N,s)$ and $\mathcal S_B(N,s)$ are defined by Tables~\ref{tab:SA} and~\ref{tab:SB}. In Table~\ref{tab:SA} the \emph{center} is $c=210s-105$, an odd multiple of $105$; in Table~\ref{tab:SB} it is $c=210s$. Since $N$ is even, exactly one row of each table applies to given $N$ and $s$: the values $N=c$, $c+6$, $c+10$ and $11c$, which the ranges of Table~\ref{tab:SA} omit, are odd, and so are the values $N=c-7$ and $c-1$, which the ranges of Table~\ref{tab:SB} omit.
+
+\begin{table}[ht]
+\centering
+\caption{The block $\mathcal S_A(N,s)$, where $c=210s-105$, $N$ is even, and $\mathcal A$ stands for the chain $\mathcal A(N,c)$.}
+\label{tab:SA}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Row & Range of $N$ & Condition & $\mathcal S_A(N,s)$\\
+\midrule
+A0 & $N<c-1$ & & $[\,]$\\
+A1 & $N=c-1$ & & $[(c-2,c-1)]$\\
+A2 & $c+1\le N\le c+5$ & $11\mid c$ & $[(c-2,c+1)]$\\
+A3 & $c+1\le N\le c+5$ & $11\nmid c$ & $[(c-2,c-1),(c,c+1)]$\\
+A4 & $c+7\le N\le c+9$ & $11\mid c$ & $[(c-2,c+1),(c+6,c+7)]$\\
+A5 & $c+7\le N\le c+9$ & $11\nmid c$ & $[(c-2,c-1),(c,c+1),(1,2),(c+6,c+7)]$\\
+A6 & $N\ge c+11$ & $11\mid c$ & $[(c-2,c+1),(c+6,c+7),(c+10,c+11)]$\\
+A7 & $c+11\le N<11c$ & $11\nmid c$ & $[(c-2,c-1),(c,c+1),(c+6,c+11),(c+10,c+7)]$\\
+A8 & $N>11c$ & $11\nmid c(c-1)$ & $[(c-2,c-1)]\concat\mathcal A\concat[(c,c+11),(c+6,c+1),(c+10,c+7)]$\\
+A9 & $N>11c$ & $11\mid c-1$ & $[(c+6,c-1),(c,c+11)]\concat\mathcal A^{\mathrm{rev}}\concat[(c-2,c+1),(c+10,c+7)]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The block $\mathcal S_B(N,s)$, where $c=210s$, $N$ is even, and $\mathcal B$ stands for the chain $\mathcal B(N,c)$.}
+\label{tab:SB}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Row & Range of $N$ & Condition & $\mathcal S_B(N,s)$\\
+\midrule
+B0 & $N<c-10$ & & $[\,]$\\
+B1 & $c-10\le N\le c-8$ & & $[(c-11,c-10)]$\\
+B2 & $c-6\le N\le c-2$ & & $[(c-7,c-6),(c-11,c-10)]$\\
+B3 & $N=c$ & $11\mid c$ & $[(c-1,c),(1,2),(c-7,c-6),(c-11,c-10)]$\\
+B4 & $N=c$ & $11\nmid c$ & $[(c-1,c),(c-11,c-6),(c-7,c-10)]$\\
+B5 & $N>c$ & $11\mid c$ & $[(c-1,c+2),(c-7,c-6),(c-11,c-10)]$\\
+B6 & $c<N\le11c$ & $11\nmid c$ & $[(c+1,c+2),(c-1,c),(c-11,c-6),(c-7,c-10)]$\\
+B7 & $N>11c$ & $11\nmid c(c+1)$ & $[(c+1,c+2)]\concat\mathcal B\concat[(c-11,c),(c-1,c-6),(c-7,c-10)]$\\
+B8 & $N>11c$ & $11\mid c+1$ & $[(c+1,c-6),(c-11,c)]\concat\mathcal B^{\mathrm{rev}}\concat[(c-1,c+2),(c-7,c-10)]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip\noindent\emph{The two branches.} Let $N\ge8$ be even. A domino is \emph{admissible} if both its entries are at most $N$. The \emph{ascending branch} $L_A(N)$ is the concatenation, for $k=1,2,3,\dots$ in increasing order, of the following lists:
+\begin{itemize}[leftmargin=2em]
+\item if $k\equiv18\pmod{35}$: the block $\mathcal S_A(N,s)$ with $s=(k+17)/35$, so that $6k-3=c$;
+\item if $k\equiv19\pmod{35}$: the empty list;
+\item otherwise: $\beta_k$, followed by $\alpha_k$ if $k\in\mathsf W$, or by $\alpha_{k+1}$ if $k\in\mathsf J$, $k+1\notin\mathsf W$ and $k\not\equiv17\pmod{35}$; here inadmissible dominoes are omitted.
+\end{itemize}
+The \emph{descending branch} $L_B(N)$ is the concatenation, for $k=\dots,3,2,1$ in decreasing order, of:
+\begin{itemize}[leftmargin=2em]
+\item if $k\equiv0\pmod{35}$: the block $\mathcal S_B(N,s)$ with $s=k/35$, so that $6k=c$;
+\item if $k\equiv34\pmod{35}$: the empty list;
+\item otherwise: $\alpha_{k+1}$ if $k\ge2$, $k\notin\mathsf J$, $k+1\notin\mathsf W$ and $k\not\equiv33\pmod{35}$, followed by $\gamma_k$; again inadmissible dominoes are omitted.
+\end{itemize}
+Only finitely many values of $k$ contribute: the dominoes of step $k$ are inadmissible if $6k-5>N$, and the blocks are empty if $N<c-10$. Table~\ref{tab:period} shows what the steps contribute as a function of $k\bmod35$.
+
+\begin{table}[ht]
+\centering
+\caption{The contribution of step $k$ to the ascending branch (A) and to the descending branch (B), according to $r=k\bmod 35$, before inadmissible dominoes are omitted. For $k=1$ the descending branch contributes only $\gamma_1$.}
+\label{tab:period}
+\renewcommand{\arraystretch}{1.02}
+\small
+\begin{tabular}{@{}rll@{\hskip 3em}rll@{}}
+\toprule
+$r$ & A & B & $r$ & A & B\\
+\midrule
+\tableinput{generated/gen-ladder-period}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip\noindent\emph{The list.} For $n\ge4$ and $N=2n$ put
+\[
+L(n)=H\concat L_B(N)\concat[(7,8)]\concat L_A(N),
+\]
+where $H=[\,]$ if the pair $(1,2)$ occurs in one of the blocks (rows A5 and B3) and $H=[(1,2)]$ otherwise. For example,
+\[
+L(10)=[(1,2),(19,20),(17,18),(11,12),(5,6),(7,8),(3,4),(9,10),(13,14),(15,16)],
+\]
+which consists of $H$, the dominoes $\alpha_4,\gamma_3,\gamma_2,\gamma_1$ of the descending branch, the pair $(7,8)=\alpha_2$, and the dominoes $\beta_1,\beta_2,\alpha_3,\beta_3$ of the ascending branch; see Figure~\ref{fig:ladder10}.
+
+\subsection{Proof of validity}
+
+\begin{lemma}[Offsets]\label{lem:offsets}
+Let $c$ be a multiple of $105$ and let $a,b$ be integers such that $a-b$ is odd, $|a-b|\le11$ and no prime $p\in\{3,5,7\}$ divides both $a$ and $b$. If $c+a$ and $c+b$ are positive, then $\gcd(c+a,c+b)=1$, unless $|a-b|=11$ and $11\mid c+a$.
+\end{lemma}
+
+\begin{proof}
+A common prime divisor $p$ of $c+a$ and $c+b$ divides $a-b$, so $p\in\{3,5,7,11\}$. If $p\le7$, then $p\mid c$, hence $p$ divides both $a$ and $b$, which is excluded. So $p=11$, and then $|a-b|=11$ and $11\mid c+a$.
+\end{proof}
+
+\begin{lemma}[Regular seams]\label{lem:seams}
+For every $k\ge1$:
+\begin{enumerate}[label=\textup{(S\arabic*)}, leftmargin=3em]
+\item $\beta_k$ and $\beta_{k+1}$ cross if and only if $k\not\equiv4\pmod7$ and $k\not\equiv2\pmod5$;
+\item $\beta_k$ and $\alpha_k$ cross; $\alpha_k$ and $\beta_{k+1}$ cross if and only if $k\not\equiv3\pmod7$;
+\item $\beta_k$ and $\alpha_{k+1}$ cross if and only if $k\not\equiv3\pmod5$; $\alpha_{k+1}$ and $\beta_{k+1}$ cross;
+\item $\gamma_{k+1}$ and $\gamma_k$ cross if and only if $5\nmid k$ and $k\not\equiv6\pmod7$;
+\item $\gamma_{k+1}$ and $\alpha_{k+1}$ cross if and only if $k\not\equiv4\pmod5$; $\alpha_{k+1}$ and $\gamma_k$ cross.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In each case the two greatest common divisors in question divide the difference of their arguments, which is one of $1,3,5,7,9$. An integer of the form $6k+j$ is divisible by $3$ only if $3\mid j$, and in every pair below with difference $3$ or $9$ one of the two numbers is not divisible by $3$. This leaves the following cases.
+
+(S1) $\gcd(6k-3,6k+4)$ divides $7$ and equals $7$ exactly when $7\mid 6k-3$, that is, when $k\equiv4\pmod7$; $\gcd(6k-2,6k+3)$ divides $5$ and equals $5$ exactly when $5\mid 6k-2$, that is, when $k\equiv2\pmod5$.
+
+(S2) $\gcd(6k-3,6k-4)=1$ and $\gcd(6k-2,6k-5)\mid3$; $\gcd(6k-5,6k+4)\mid9$, and $\gcd(6k-4,6k+3)$ divides $7$ and equals $7$ exactly when $7\mid6k+3$, that is, when $k\equiv3\pmod7$.
+
+(S3) $\gcd(6k-3,6k+2)$ divides $5$ and equals $5$ exactly when $5\mid6k+2$, that is, when $k\equiv3\pmod5$; $\gcd(6k-2,6k+1)\mid3$; $\gcd(6k+1,6k+4)\mid3$ and $\gcd(6k+2,6k+3)=1$.
+
+(S4) $\gcd(6k+5,6k)$ divides $5$ and equals $5$ exactly when $5\mid k$; $\gcd(6k+6,6k-1)$ divides $7$ and equals $7$ exactly when $7\mid6k-1$, that is, when $k\equiv6\pmod7$.
+
+(S5) $\gcd(6k+5,6k+2)\mid3$, and $\gcd(6k+6,6k+1)$ divides $5$ and equals $5$ exactly when $5\mid 6k+1$, that is, when $k\equiv4\pmod5$; $\gcd(6k+1,6k)=1$ and $\gcd(6k+2,6k-1)\mid3$.
+\end{proof}
+
+\begin{lemma}[Chains]\label{lem:chains}
+Let $c\ge105$ be a multiple of $105$ with $11\nmid c$, and let $x=11^tc$ with $t\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+\item $(x,x-1)$ and $(11x,11x-1)$ cross; $(x+1,x)$ and $(11x+1,11x)$ cross.
+\item $(x,x-1)$ and $(c,c+11)$ cross; $(x+1,x)$ and $(c-11,c)$ cross.
+\item $(c-2,c-1)$ and $(11c,11c-1)$ cross if $11\nmid c-1$; $(11c,11c-1)$ and $(c-2,c+1)$ cross if $11\nmid c+1$.
+\item $(c+1,c+2)$ and $(11c+1,11c)$ cross if $11\nmid c+1$; $(11c+1,11c)$ and $(c-1,c+2)$ cross if $11\nmid c-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\gcd(x,11x-1)=1$, and $\gcd(x-1,11x)=\gcd(x-1,11)=1$ because $11\mid x$. Likewise $\gcd(x,11x+1)=1$ and $\gcd(x+1,11x)=\gcd(x+1,11)=1$.
+
+(b) Since $c\mid x$, we have $\gcd(x-1,c)=\gcd(x+1,c)=1$. Every prime divisor of $x$ divides $11c$; a prime dividing $c$ and $c\pm11$ divides $11$, and $11\nmid c$; and $11\nmid c\pm11$. Hence $\gcd(x,c+11)=\gcd(x,c-11)=1$.
+
+(c) From $11c-1=11(c-2)+21$ we get $\gcd(c-2,11c-1)=\gcd(c-2,21)=1$, because $3$ and $7$ divide $c$. Moreover $\gcd(c-1,11c)=\gcd(c-1,11)$ and $\gcd(c+1,11c)=\gcd(c+1,11)$.
+
+(d) From $11c+1=11(c+2)-21$ we get $\gcd(c+2,11c+1)=\gcd(c+2,21)=1$. Moreover $\gcd(c+1,11c)=\gcd(c+1,11)$ and $\gcd(c-1,11c)=\gcd(c-1,11)$.
+\end{proof}
+
+\begin{lemma}[Transition blocks]\label{lem:blocks}
+Let $s\ge1$ and let $N\ge8$ be even.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+\item In $\mathcal S_A(N,s)$ and in $\mathcal S_B(N,s)$ every pair $(a,b)$ has $a$ odd, $b$ even and $\gcd(a,b)=1$, all entries are at most $N$, and consecutive pairs cross.
+\item Let $c=210s-105$. If $\mathcal S_A(N,s)$ is non-empty, its first pair crosses $\beta_{35s-18}=(c-6,c-5)$. If $N\ge c+13$, its last pair crosses $\beta_{35s-15}=(c+12,c+13)$.
+\item Let $c=210s$. If $\mathcal S_B(N,s)$ is non-empty, its last pair crosses $\gamma_{35s-2}=(c-13,c-12)$. If $N\ge c+6$, its first pair crosses $\gamma_{35s+1}=(c+5,c+6)$.
+\item The entries of $\mathcal S_A(N,s)$, $c=210s-105$, are: the entries of the admissible dominoes among
+\begin{gather*}
+\alpha_{35s-17}=(c-2,c-1),\qquad \beta_{35s-17}=(c,c+1),\\
+\beta_{35s-16}=(c+6,c+7),\qquad \alpha_{35s-15}=(c+10,c+11),
+\end{gather*}
+except that $c-1$ and $c$ are missing if $11\mid c$ and $c<N$; the entries of $\mathcal A(N,c)$ if $11\nmid c$; and $1,2$ in row \textup{A5}. Each of them occurs once.
+\item The entries of $\mathcal S_B(N,s)$, $c=210s$, are: the entries of the admissible dominoes among
+\begin{gather*}
+\alpha_{35s-1}=(c-11,c-10),\qquad \gamma_{35s-1}=(c-7,c-6),\\
+\gamma_{35s}=(c-1,c),\qquad \alpha_{35s+1}=(c+1,c+2),
+\end{gather*}
+except that $c$ and $c+1$ are missing if $11\mid c$ and $c<N$; the entries of $\mathcal B(N,c)$ if $11\nmid c$; and $1,2$ in row \textup{B3}. Each of them occurs once.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(d) and~(e) and the assertions of~(a) on parities and on the size of the entries are read off from Tables~\ref{tab:SA} and~\ref{tab:SB}; note that $\mathcal A(N,c)$ is empty for $N<11c$ and $\mathcal B(N,c)$ is empty for $N\le11c$, and that a chain pair consists of two consecutive integers below $N$, the odd one first. The pair $(1,2)$ crosses every pair $(a,b)$ with $a$ odd. Pairs that do not involve a chain are of the form $(c+a,c+b)$; for these, the coprimality in~(a) and all crossings in~(a)--(c) follow from Lemma~\ref{lem:offsets}, and Appendix~\ref{app:ladders} lists every instance together with the offsets to be compared. The crossings that involve a chain are exactly those of Lemma~\ref{lem:chains}: inside a chain by~(a); between the last chain pair and $(c,c+11)$ or $(c-11,c)$ by~(b); and between the first chain pair and its other neighbor by~(c) in rows A8 and A9 and by~(d) in rows B7 and B8, where in row A9 we use that $11\mid c-1$ implies $11\nmid c+1$, and in row B8 that $11\mid c+1$ implies $11\nmid c-1$.
+\end{proof}
+
+\begin{proposition}\label{prop:ladder-valid}
+For every $n\ge4$ the list $L(n)$ is a valid cross list of length $n$.
+\end{proposition}
+
+\begin{proof}
+Let $N=2n\ge8$. We refer to the five parts of Lemma~\ref{lem:seams} as (S1)--(S5), and we use the following facts about residues modulo $35$, each of which is checked by inspecting the definitions of $\mathsf W$ and $\mathsf J$.
+\begin{enumerate}[label=\textup{(R\arabic*)}, leftmargin=3em]
+\item If $k\in\mathsf W$, then $k\not\equiv3\pmod7$ and $k\not\equiv4\pmod5$.
+\item If $k\in\mathsf J$, then $k\not\equiv3\pmod5$.
+\item If $k\notin\mathsf J$, then $k\not\equiv4\pmod5$.
+\item If $k\notin\mathsf W\cup\mathsf J$ or $k+1\in\mathsf W$, and $k\not\equiv18\pmod{35}$, then $k\not\equiv4\pmod7$ and $k\not\equiv2\pmod5$.
+\item If $k\in\mathsf J$ or $k+1\in\mathsf W$, and $k\not\equiv34\pmod{35}$, then $5\nmid k$ and $k\not\equiv6\pmod7$.
+\end{enumerate}
+Indeed, the residues $25$ and $27$ are congruent to $4$ and $6$ modulo $7$ and to $0$ and $2$ modulo $5$, which gives (R1). The fourteen residues defining $\mathsf J$ are congruent to $1$, $2$ or $4$ modulo $5$, and they include all seven residues modulo $35$ that are congruent to $4$ modulo $5$; this gives (R2) and (R3). The residues $k\bmod35$ with $k\equiv4\pmod7$ or $k\equiv2\pmod5$ are $2,4,7,11,12,17,18,22,25,27,32$, all of which except $18$ lie in $\mathsf W\cup\mathsf J$; the residues with $5\mid k$ or $k\equiv6\pmod7$ are $0,5,6,10,13,15,20,25,27,30,34$, of which only $34$ lies in $\mathsf J$; and $k+1\in\mathsf W$ means $k\bmod35\in\{24,26\}$. This gives (R4) and (R5).
+
+\smallskip\noindent\emph{Coprimality within pairs and parities.} Dominoes consist of two consecutive integers, the first of which is odd; for the blocks see Lemma~\ref{lem:blocks}(a). Hence every pair $(a,b)$ of $L(n)$ has $a$ odd, $b$ even and $\gcd(a,b)=1$, and therefore crosses $(1,2)$.
+
+\smallskip\noindent\emph{Consecutive pairs of the ascending branch.} Call a step \emph{regular} if $k\not\equiv18,19\pmod{35}$. Before omissions, a regular step $k$ contributes $\beta_k,X_k$, where $X_k$ is empty, $\alpha_k$ or $\alpha_{k+1}$. If $X_k$ is not empty, then step $k+1$ is regular as well, because $k\in\mathsf W$, or $k\in\mathsf J$ and $k\not\equiv17\pmod{35}$, and $18\notin\mathsf J$. We claim that for any two consecutive regular steps $k$ and $k+1$ the terms $\beta_k,X_k,\beta_{k+1}$ cross consecutively. If $X_k=\alpha_k$, this holds by (S2) and (R1), and if $X_k=\alpha_{k+1}$, by (S3) and (R2). If $X_k$ is empty, then $k\notin\mathsf W\cup\mathsf J$ or $k+1\in\mathsf W$ (the case $k\equiv17\pmod{35}$ does not arise, because step $k+1$ is then not regular), so $\beta_k$ and $\beta_{k+1}$ cross by (S1) and (R4).
+
+The smaller entries of $\beta_k,\alpha_{k+1},\beta_{k+1}$ are $6k-3<6k+1<6k+3$, so omitting the inadmissible dominoes removes a final segment of the sequence, with one exception: if $k\in\mathsf W$ and $N=6k-4$, then $\beta_k$ is omitted while $\alpha_k$ is kept. In that case $k-1\notin\mathsf W$ and $X_{k-1}$ is empty, so the branch ends with $\beta_{k-1},\alpha_k$, which cross by (S3), applied to $k-1$, and (R1).
+
+Now consider a block $\mathcal S_A(N,s)$ with center $c=210s-105$. It replaces the contributions of the steps $35s-17$ and $35s-16$, the preceding step contributes only $\beta_{35s-18}=(c-6,c-5)$, and the following step contributes only $\beta_{35s-15}=(c+12,c+13)$, because $20\notin\mathsf W\cup\mathsf J$ modulo $35$. If the block is non-empty, then $N\ge c-1$ and all dominoes of earlier steps are admissible; and the dominoes of later steps are admissible only if $N\ge c+13$. Hence the pairs next to the block are as in Lemma~\ref{lem:blocks}(b), and all consecutive pairs of $L_A(N)$ cross.
+
+\smallskip\noindent\emph{Consecutive pairs of the descending branch.} Call a step regular if $k\not\equiv34,0\pmod{35}$. Before omissions the regular steps contribute, in decreasing order of $k$, the sequence
+\[
+\dots,\ Y_k,\ \gamma_k,\ Y_{k-1},\ \gamma_{k-1},\ \dots,\ \gamma_1,
+\]
+where $Y_k$ is empty or $\alpha_{k+1}$. If $Y_k=\alpha_{k+1}$, then step $k+1$ is regular, because $k\not\equiv33\pmod{35}$ and $34\in\mathsf J$, and $\gamma_{k+1},\alpha_{k+1},\gamma_k$ cross consecutively by (S5) and (R3). If $Y_k$ is empty and step $k+1$ is regular, then $k=1$, or $k\in\mathsf J$, or $k+1\in\mathsf W$ (the case $k\equiv33\pmod{35}$ does not arise), and $\gamma_{k+1},\gamma_k$ cross by (S4), using (R5) when $k\ge2$. The entries decrease along the sequence, so omitting inadmissible dominoes removes an initial segment. A block $\mathcal S_B(N,s)$ with center $c=210s$ replaces the steps $35s$ and $35s-1$; it is preceded by $\gamma_{35s+1}=(c+5,c+6)$, which is admissible exactly when $N\ge c+6$, and followed by $\gamma_{35s-2}=(c-13,c-12)$, since step $35s-2$ contributes only this domino. By Lemma~\ref{lem:blocks}(c) all consecutive pairs of $L_B(N)$ cross.
+
+\smallskip\noindent\emph{The joints.} The branch $L_B(N)$ ends with $\gamma_1=(5,6)$ and $L_A(N)$ begins with $\beta_1=(3,4)$; both are admissible, and $(5,6)$, $(7,8)$, $(3,4)$ cross consecutively. If $H=[(1,2)]$, it crosses the first pair of $L_B(N)$.
+
+\smallskip\noindent\emph{Every label occurs exactly once.} It remains to show that the entries of $L(n)$ are the numbers $1,\dots,N$, each occurring once; then the list has length $n$. No entry exceeds $N$. We go through the admissible dominoes and show that the entries of each are accounted for exactly once.
+
+The domino $\beta_k$ is contributed by step $k$ of the ascending branch, unless $k\equiv18,19\pmod{35}$, when it is one of the two dominoes $\beta$ of Lemma~\ref{lem:blocks}(d). The domino $\gamma_k$ is contributed by step $k$ of the descending branch, unless $k\equiv34,0\pmod{35}$, when it is one of the two dominoes $\gamma$ of Lemma~\ref{lem:blocks}(e). The domino $\alpha_1=(1,2)$ occurs in $H$ or in a block; rows A5 and B3 require $N\equiv112,114\pmod{210}$ and $N\equiv0\pmod{210}$ respectively, and for a given $N$ each applies to at most one $s$, so $(1,2)$ occurs once. The domino $\alpha_2=(7,8)$ is the middle pair and is contributed by no step: not by step $1$ of the ascending branch, because $1\notin\mathsf J$, and not by step $1$ of the descending branch, because of the condition $k\ge2$ there. By Lemma~\ref{lem:blocks}(d),(e), the dominoes $\alpha_j$ that occur in the blocks are those with $j\equiv18$ or $20\pmod{35}$ and those with $j\equiv34$ or $1\pmod{35}$, $j\ge34$. Let $j\ge3$ and $k=j-1$. If $j\in\mathsf W$, then $\alpha_j$ is contributed by step $j$ of the ascending branch; it is contributed by no other step, as all other rules require $k+1\notin\mathsf W$, and it does not occur in a block. If $j\notin\mathsf W$ and $k\in\mathsf J$, then $\alpha_j$ is contributed by step $k$ of the ascending branch, unless $k\equiv17$ or $19\pmod{35}$ (recall $18\notin\mathsf J$), when $\alpha_j$ is one of the two dominoes $\alpha$ of Lemma~\ref{lem:blocks}(d). If $j\notin\mathsf W$ and $k\notin\mathsf J$, then $\alpha_j$ is contributed by step $k$ of the descending branch, unless $k\equiv33$ or $0\pmod{35}$ (recall $34\in\mathsf J$), when $\alpha_j$ is one of the two dominoes $\alpha$ of Lemma~\ref{lem:blocks}(e).
+
+By Lemma~\ref{lem:blocks}(d),(e), the blocks contain the entries of their admissible dominoes with the following exception: for a center $c'<N$ divisible by $11$, the numbers $c'-1,c'$ (in $\mathcal S_A$) or $c',c'+1$ (in $\mathcal S_B$) are missing. Write $c'=11^tc$ with $t\ge1$ and $11\nmid c$. Then $c$ is again an odd multiple of $105$, respectively a multiple of $210$, and $11c\le c'<N$; so the block with center $c$ is in row A8 or A9, respectively B7 or B8, and contains the chain $\mathcal A(N,c)$, respectively $\mathcal B(N,c)$, one of whose pairs is $(c',c'-1)$, respectively $(c'+1,c')$. Conversely, every chain pair arises in this way from exactly one center $c'<N$ divisible by $11$. Hence every element of $\{1,\dots,N\}$ occurs exactly once in $L(n)$.
+\end{proof}
+
+\begin{theorem}[Ladders]\label{thm:ladders}
+For every $n\ge1$ the ladder $\grid 2n$ has a prime labeling.
+\end{theorem}
+
+\begin{proof}
+For $n\le3$ the lists $[(1,2)]$, $[(1,2),(3,4)]$ and $[(5,6),(1,2),(3,4)]$ are valid cross lists. For $n\ge4$ use Proposition~\ref{prop:ladder-valid}. In both cases Lemma~\ref{lem:cross-to-ladder} applies.
+\end{proof}

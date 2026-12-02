@@ -1,0 +1,135 @@
+\section{The formal proof}\label{sec:lean}
+
+The proof of Theorem~\ref{thm:main} has been formalized in Lean~4~\cite{deMouraUllrich2021} on the basis of the library Mathlib~\cite{Mathlib2020}. In this section we say precisely what has been verified, how the formal proof is related to the text, and how the verification can be repeated. The files are contained in the directory \file{lean/} of the ancillary material that accompanies the arXiv version of this paper.
+
+\subsection{The statement}\label{sec:lean-statement}
+
+The formal statement is the content of the file \file{OMAStatements/S_grid_prime_labeling.lean}. Apart from comments and the command \lean{import Mathlib}, this file consists of the following definition and theorem, which belong to the namespace \lean{OMA.S\_grid\_prime\_labeling} (we have changed only the line breaks).
+
+{\small
+\begin{verbatim}
+def gridAdj (m n : ℕ) (p q : Fin m × Fin n) : Prop :=
+  (p.1 = q.1 ∧ ((p.2 : ℕ) + 1 = (q.2 : ℕ) ∨ (q.2 : ℕ) + 1 = (p.2 : ℕ))) ∨
+    (p.2 = q.2 ∧ ((p.1 : ℕ) + 1 = (q.1 : ℕ) ∨ (q.1 : ℕ) + 1 = (p.1 : ℕ)))
+
+theorem main :
+    ∀ m n : ℕ, ∃ f : Fin m × Fin n ≃ Fin (m * n),
+      ∀ p q : Fin m × Fin n, gridAdj m n p q →
+        Nat.Coprime ((f p : ℕ) + 1) ((f q : ℕ) + 1) := by
+  sorry
+\end{verbatim}
+}
+
+\noindent Here \lean{Fin k} is the type of the natural numbers smaller than $k$, so that \lean{Fin m × Fin n} is the vertex set $V_{m,n}$ of $\grid mn$, and \lean{gridAdj m n p q} expresses that the vertices $p$ and $q$ are adjacent. The symbol \lean{≃} denotes a bijection, given as a map together with a two-sided inverse. The label of the vertex $p$ is $f(p)+1\in\{1,\dots,mn\}$. Hence \lean{main} is the assertion of Theorem~\ref{thm:main}, together with the trivial cases $m=0$ and $n=0$, in which the grid has no vertices. Besides \lean{gridAdj}, the statement involves only notions of Lean's core library and of Mathlib (\lean{Fin}, \lean{Equiv} and \lean{Nat.Coprime}), so that it is easy to convince oneself that it says what it should.
+
+In the statement file the theorem carries the placeholder proof \lean{sorry}; this file only fixes the statement. The statement file was not written by the author: it was published on 28~November 2026 in a public collection of formal statements of open problems, and it is reproduced in the ancillary material without any change (see the file \file{lean/NOTICE}). The proof is contained in the file \file{GridPrimeLabeling.lean}, which imports the statement file and ends with a declaration of the form
+{\small
+\begin{verbatim}
+theorem OMA.solution : type_of% @OMA.S_grid_prime_labeling.main := ...
+\end{verbatim}
+}
+\noindent The type of \lean{OMA.solution} is thus, by construction, the type of \lean{main}.
+
+\subsection{What has been checked}\label{sec:lean-checked}
+
+The files were checked with Lean~\LeanVersion{} and Mathlib at the commit \lean{\MathlibRevShort} (see Section~\ref{sec:lean-repro} for the full identifier). A third file, \file{Check.lean}, imports the proof and verifies the following.
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.4em]
+\item The theorem \lean{OMA.solution} has the type of \lean{main}, with all names resolved from the root namespace. This excludes the possibility that the proof file replaces the statement by a declaration of its own.
+\item The theorem \lean{OMA.solution} proves the statement displayed above with \lean{gridAdj~m~n~p~q} replaced by its definition, so that the statement is checked in a form that refers to no file of the project.
+\item The command \lean{\#print axioms OMA.solution} produces the output
+{\small
+\begin{verbatim}
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+}
+\end{enumerate}
+The three axioms in~(3) are propositional extensionality, the axiom of choice and the soundness of quotients; they are the standard axioms of classical reasoning in Lean, on which most of Mathlib depends. The list shows in particular that the proof is complete: a proof that used \lean{sorry}, directly or through the placeholder in the statement file, would depend on the axiom \lean{sorryAx}. It also shows that the proof does not depend on \lean{Lean.ofReduceBool} or \lean{Lean.trustCompiler}, the axioms through which the result of a compiled program can enter a Lean proof.
+
+The last point concerns the finite verifications. In the formal proof they are instances of the tactic \lean{decide +kernel}, which proves a decidable proposition by letting the kernel evaluate its decision procedure to \lean{true}; the proof file contains \DecideKernelCount{} of them. They include the verification of the $91{,}088$ small grids (Theorem~\ref{thm:small}), which is split into $31$ evaluations according to the value of $m$ and rests on a table of primes not exceeding $52{,}001$, every entry of which is certified to be prime in the same way; the fifteen evaluations that check the certificates of Proposition~\ref{prop:t3-certificates}, together with the moment table of Lemma~\ref{lem:t3-table} and the list of the primes between $11$ and $997$; the facts about residues modulo $35$ that are used for ladders; and a few numerical inequalities of Section~\ref{sec:asymptotic}. All these computations are therefore performed by the kernel itself, with its built-in arithmetic for natural numbers. To accept the theorem one has to trust the Lean kernel, and one has to read the statement of Section~\ref{sec:lean-statement}; no other program and no part of the proof file needs to be trusted or read.
+
+\subsection{The formal proof and the text}\label{sec:lean-map}
+
+The proof file has \ProofLines{} lines (\ProofBytes{} bytes). It was prepared to be checked, not to be read: it is the result of merging and compacting the development, most of its auxiliary declarations carry short generated names, and its proofs are not formatted for human readers. It should be regarded as a certificate, and the present paper as the exposition of the proof. The two are organized in the same way, and Table~\ref{tab:lean-map} lists the declarations of the proof file that correspond to the main statements of the paper.
+
+\begin{table}[ht]
+\centering
+\caption{Statements of the paper and the corresponding declarations of the file \lean{GridPrimeLabeling.lean}. The declarations in the second row and those in the row of Proposition~\ref{prop:t3-certificates} are private to the file.}
+\label{tab:lean-map}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}@{}}
+\toprule
+In the paper & In the formal proof\\
+\midrule
+Theorem~\ref{thm:main} & \lean{OMA.solution}\\
+The cases $m\le1$; symmetry in $m$ and $n$ & \lean{gridPrime\_zero\_left}, \lean{gridPrime\_one\_left}, \lean{gridPrime\_symm}, \lean{gridPrime\_le}\\
+Theorem~\ref{thm:ladders} (ladders) & \lean{GridPrimeT1.tier1\_main}\\
+Theorem~\ref{thm:small} (small grids) & \lean{GridPrimeT4.tier4\_main}\\
+Lemma~\ref{lem:hall} and inequality~\eqref{eq:two-hop} & \lean{Sh.grid\_labeling\_of\_hall}, \lean{Sh.two\_hop\_card\_le\_sixteen}\\
+Lemma~\ref{lem:col-slices}(a)--(c) & \lean{Tier3.gridAdj\_colIdx\_diff\_le}, \lean{Tier3.card\_U\_slice\_sub\_V\_slice}, \lean{Tier3.nbrs\_cross\_le\_two}\\
+Corollary~\ref{cor:flow-mod30} & \lean{Tier3.global\_flow\_hall\_reduction4}\\
+Corollary~\ref{cor:flow-mod210} & \lean{GridPrimeT2.b9}\\
+Lemma~\ref{lem:t3-reserves} and the conditions \eqref{eq:t3-R1}--\eqref{eq:t3-R3} & \lean{Tier3.checkPrimeBounds}, \lean{Tier3.prime\_bounds\_sound}\\
+Lemma~\ref{lem:t3-cover} & \lean{Tier3.exactCoverR3\_sound}\\
+Proposition~\ref{prop:t3-certificates} & \lean{Tier3.r1}, \dots, \lean{Tier3.r15} (the data) and \lean{Tier3.r1\_ok}, \dots, \lean{Tier3.r15\_ok}\\
+Theorem~\ref{thm:intermediate} (intermediate grids) & \lean{Tier3.tier3\_main}\\
+Theorem~\ref{thm:asymptotic} (large grids) & \lean{GridPrimeT2.tier2\_main}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The theorems of Table~\ref{tab:lean-map} have the same statements in the paper and in the formal proof. Below this level the correspondence is close but not literal, and the following differences should be noted.
+\begin{itemize}[leftmargin=2em]
+\item Theorem~\ref{thm:flow-hall} is not formalized in the generality in which it is stated here. The formal proof contains the two instances that are used, Corollaries~\ref{cor:flow-mod30} and~\ref{cor:flow-mod210}, each with its own proof.
+\item The two bounds for $\pi(x)$ of Lemma~\ref{lem:chebyshev} are not proved in the proof file; they are the theorems \lean{Chebyshev.pi\_ge} and \lean{Chebyshev.pi\_le\_log4\_mul\_div} of Mathlib. Likewise, Hall's theorem and the bounds $0.6931471803<\log2<0.6931471808$ are taken from Mathlib.
+\item In Section~\ref{sec:intermediate} the paper and the formal proof use the same certificates and the same integer arithmetic. The file \file{data/intermediate_certificates.json} was extracted from the proof file by the script \file{tools/extract_intermediate.py}, and the rounding conventions of Appendix~\ref{app:intermediate} are those of the formal proof.
+\item In Section~\ref{sec:small}, the proof of Theorem~\ref{thm:small} assigns the pairs $(m,n)$ to the rules of Proposition~\ref{prop:rules} in the same way as the formal proof. The file \file{data/small_grid_certificates.json} was extracted from the proof file by the script \file{tools/extract_small.py}.
+\item The proofs in Section~\ref{sec:asymptotic} were written for this paper. They follow the formal proof step by step, but some numerical constants in intermediate estimates are different, and the two arguments should be compared only through Theorem~\ref{thm:asymptotic}.
+\end{itemize}
+
+\subsection{Independent verification of the finite computations}\label{sec:lean-python}
+
+The finite verifications on which the proofs of this paper rely can also be repeated without Lean. The directory \file{checkers/} of the ancillary material contains four Python programs, which use only the standard library and implement the definitions of the paper directly.
+\begin{itemize}[leftmargin=2em]
+\item \file{check_ladders.py} constructs the list $L(n)$ of Section~\ref{sec:ladder-construction} from its definition. It verifies the facts about residues modulo~$35$ that are used in Section~\ref{sec:ladder-construction} and in the proof of Proposition~\ref{prop:ladder-valid}, Lemma~\ref{lem:seams} for $k<5000$, Lemma~\ref{lem:chains} for $c<84{,}000$ and $t\le4$, and Lemma~\ref{lem:blocks} for $s<400$; for the last lemma it checks both the conditions listed in Appendix~\ref{app:ladders} and the assertions themselves. It reads Tables~\ref{tab:SA} and~\ref{tab:SB} from the source of this paper and confirms that they define the blocks with which it works. Finally, it tests directly that $L(n)$ is a valid cross list for all $n\le3000$ and for $378$ further values of $n\le139{,}762$, chosen close to the values at which the chains of Section~\ref{sec:ladder-construction} become longer.
+\item \file{check_small.py} constructs, for each of the $91{,}086$ pairs of Theorem~\ref{thm:small} other than $(4,5)$ and $(11,11)$, the Hamiltonian path given by the rules of Proposition~\ref{prop:rules} or by Table~\ref{tab:paths}, and checks that it is a permutation with the required prime sums. It checks the two labelings of Table~\ref{tab:grids} edge by edge, and it verifies the assertions of Remark~\ref{rem:exceptions} by exhaustive search.
+\item \file{check_intermediate.py} evaluates the fifteen certificates of Proposition~\ref{prop:t3-certificates} as described in Appendix~\ref{app:intermediate}.
+\item \file{check_large.py} recomputes the numerical inequalities that are used in Section~\ref{sec:asymptotic}, most of them at the threshold $N=10^{25}$, in decimal arithmetic with $60$ digits, and the two finite products in the proof of Lemma~\ref{lem:t2-moment} in exact rational arithmetic.
+\end{itemize}
+Together these programs run in \PythonCheckTime{} on a laptop. Tables~\ref{tab:period} and~\ref{tab:small-counts} and the tables of Appendices~\ref{app:ladders} and~\ref{app:small} were generated by the first two of them. Table~\ref{tab:intervals} and the tables of Appendix~\ref{app:intermediate} were generated from the certificate file by the script \file{tools/tables_intermediate.py}, and the third program recomputes Table~\ref{tab:moments} and compares it with the printed values.
+
+\subsection{Repeating the verification}\label{sec:lean-repro}
+
+The directory \file{lean/} is a self-contained project for Lake, the build system of Lean. It contains the statement file and the proof file, whose sizes and SHA-256 checksums are given in Table~\ref{tab:lean-files}, the file \file{Check.lean}, and the files \file{LICENSE} and \file{NOTICE}, which record the origin and the license of the statement file. Its file \file{lean-toolchain} selects Lean~\LeanVersion, and \file{lakefile.toml} and \file{lake-manifest.json} fix Mathlib at the commit
+\begin{center}
+\lean{\MathlibRev}
+\end{center}
+together with the versions of the libraries on which Mathlib depends.
+
+\begin{table}[!ht]
+\centering
+\caption{The statement file and the proof file.}
+\label{tab:lean-files}
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Bytes & SHA-256 checksum\\
+\midrule
+\file{OMAStatements/S_grid_prime_labeling.lean} & \StatementBytes & \lean{\StatementSHAa}\\
+ & & \lean{\StatementSHAb}\\
+\file{GridPrimeLabeling.lean} & \ProofBytes & \lean{\ProofSHAa}\\
+ & & \lean{\ProofSHAb}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% The sentence stays on one page with the two commands that it introduces.
+\pagebreak
+In the directory \file{lean/}, the commands
+{\small
+\begin{verbatim}
+lake exe cache get
+lake build
+\end{verbatim}
+}
+\noindent first download a compiled copy of Mathlib and then check the statement file, the proof file and \file{Check.lean}; the output contains the line displayed in Section~\ref{sec:lean-checked} and ends with the message \lean{Build completed successfully}. With Mathlib already compiled, one run of \lean{lake build} on a laptop with an \CheckMachine{} processor and $\CheckMemoryGB$~GB of memory took \CheckSeconds{} seconds, of which \CheckProofSeconds{} seconds were spent on the proof file, and no process used more than \CheckMemGB~GB of memory (maximum resident set size); in other runs these figures varied by up to fifteen percent.
