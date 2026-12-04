@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Every planar grid graph admits a prime labeling"
+message: "If you use this proof, formalization, or verification code, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Karim
+    family-names: Serraj
+repository-code: "https://github.com/passhatk/grid-prime-labeling"
+abstract: >-
+  Complete proof, Lean 4 formalization (Mathlib, zero sorry, standard classical
+  axioms only), and independent Python checkers proving the 2006 conjecture of
+  Sundaram, Ponraj, and Somasundaram that every planar grid graph P_m x P_n
+  admits a prime labeling for all positive integers m and n.
+keywords:
+  - prime labeling
+  - coprime labeling
+  - grid graph
+  - Hall's theorem
+  - sieve methods
+  - formal verification
+  - Lean 4
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-04"

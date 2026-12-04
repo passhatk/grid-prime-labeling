@@ -102,3 +102,9 @@ pdflatex main.tex
 This work was produced with extensive AI assistance (proof search, Lean 4 formalization, independent cross-review, and manuscript exposition); full attribution and workflow details are stated transparently in Section 1.3 of [`main.pdf`](main.pdf). No step of the proof rests on the authority of any AI system.
 
 The formal statement file [`anc/lean/OMAStatements/S_grid_prime_labeling.lean`](anc/lean/OMAStatements/S_grid_prime_labeling.lean) is reproduced unchanged under the Apache License 2.0; see [`anc/lean/NOTICE`](anc/lean/NOTICE) and [`anc/lean/LICENSE`](anc/lean/LICENSE) for full attribution and license details.
+
+## License
+
+- **Lean 4 proof, Python checkers, scripts, and data:** Copyright 2026 Karim Serraj, licensed under the [Apache License 2.0](LICENSE).
+- **Third-party statement file (`anc/lean/OMAStatements/S_grid_prime_labeling.lean`):** Licensed under the Apache License 2.0 by its original authors; see [`anc/lean/NOTICE`](anc/lean/NOTICE) and [`anc/lean/LICENSE`](anc/lean/LICENSE).
+- **Manuscript (`main.pdf`, `main.tex`, `sections/`, `generated/`):** Copyright 2026 Karim Serraj, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
